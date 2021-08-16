@@ -8,11 +8,8 @@ That establishes the first level by-network parallelization units.
 To break things down further, we use a threshold limited BFS search on the largest networks. The BFS is started on the outlet segments (like the first-level DFS) and the total number of segments encountered inside the search front is tracked until it exceeds a set threshold. Once the threshold is reached, the search is terminated at the next junction along each search path and then the search is recursively restarted at that search fringe. The closest thing to a name that I came up with for that is based on the way we sequence the calculation of those subnetworks -- JIT -- just in time, vs. Opportunistic parallelization. Opportunistic parallelization would be to do any of the headwaters first, then to do any networks for which all precedents have been calculated. The JIT means that we look forward one level and anticipate what will be needed next along the longest dependency tree and compute now what will be needed as a dependency next -- hence just-in-time. This saves some of the headwaters that might connect into a larger mainstem further down the network for a little later, allowing some load balancing.
 
 _Question:_
-Fred had some misunderstanding on my AGU abstract, so we were working to clarify that we want to apply previous decomposition methods in the routing domain to the catchment domain, so I'm just looking for something to fill in that (application of what method) here.  So in synopsis, (application of what method) == just in time decomposition, a combination of depth first search and a threshold limited breadth first search
-So the sentence would read:Prior studies of hydrologic (e.g. Muskingum) stream flow routing models show that an optimal domain partitioning results from just in time decomposition, a combination of depth first search and a threshold limited breadth first searchDoes that hold up?
-Or to view it in full context: https://docs.google.com/document/d/1TwsHQK2m4jXhiBt_3kzS7ofqHMbfX7jMUHd535c7yP4/edit
+Prior studies of hydrologic (e.g. Muskingum) stream flow routing models show that an optimal domain partitioning results from just in time decomposition, a combination of depth first search and a threshold limited breadth first search.
 
-_Question:_
 How does the subdividing the largest elements via a threshold-limited breadth first search relate to the just-in-time parallel approach?
 
 _Answer:_
