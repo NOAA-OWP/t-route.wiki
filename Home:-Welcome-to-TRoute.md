@@ -1,6 +1,11 @@
 # Efficient Routing Computations with a Graph-Based Routing Framework
 
-<img src=https://s3.amazonaws.com/ipostersessions-agu/3B-5C-F9-F6-F6-5F-E3-AC-C6-38-7F-8B-14-48-F7-37.png width="200" height="100">
+## Data ingestion
+This section is under construction and not complete. 
+[Link to data ingestion.](DataIngestion.md) 
+
+
+## Original literature reference
 
 __James S. Halgren, Dong Ha Kim, Juzer F. Dhondia, Nels J. Frazier,
 Nicholas Chadwick, Ryan D. Grout, Alexander A. Maestre, Jacob E. Hreha, Adam N. Wlostowski, Graeme R.
