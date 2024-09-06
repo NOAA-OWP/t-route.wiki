@@ -2,7 +2,7 @@
 
 ## Data ingestion
 This section is under construction and not complete. 
-[Link to data ingestion.](DataIngestion.md) 
+[Link to data ingestion.](https://github.com/NOAA-OWP/t-route/wiki/DataIngestion) 
 
 
 ## Original literature reference
