@@ -3,6 +3,6 @@
 ## Overview
 
 ## Data type
--   [Gage data](https://github.com/NOAA-OWP/t-route/wiki/DataIngestion/GageData.md)
+-   [Gage data](https://github.com/NOAA-OWP/t-route/wiki/DataIngest/GageData.md)
 -   Forcing files
 -   Coastal data
