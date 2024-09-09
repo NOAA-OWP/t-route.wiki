@@ -1,8 +1,8 @@
 # Gage Data
 
-## Preprocessing of USGS and USACE gage data
+## Preprocessing of USGS and USACE gage data - V3
 
-Preprocessing of gage data handled in the `nwm_network_preprocess` function, which handles the preprocessing of a network for simulations involving both diffusive and non-diffusive components. Here’s how it ingests and utilizes USGS- and USACE gage data, and how the return variables include processed gage data:
+In troute's V3 mode, preprocessing of gage data is handled in the `nwm_network_preprocess` function, which handles the preprocessing of a network for simulations involving both diffusive and non-diffusive components. Here’s how it ingests and utilizes USGS- and USACE gage data, and how the return variables include processed gage data:
 
 ### Gage Data Integration:
 
@@ -53,4 +53,68 @@ The crosswalk files facilitate the integration of gage data into the network by 
 
 - Data: Contains information about different types of waterbodies, including USGS and USACE types if specified.
 - Purpose: Helps categorize waterbodies and integrate them into the network.
+
+
+## Preprocessing of USGS and USACE gage data - V4
+
+In troute's V4 mode, data assimilation of gage data can be either through passing BMI arrays (Basic Model Interface), or from a file, as in V3. USGS data are ingested when the NudgingDA Class is initialized, which is derived from AbstractDA. The class handles reading, storing, and updating datasets used specifically for nudging purposes in data assimilation. Upon initialization, the class sets up several parameters related to data assimilation and prepares member variables to store the data. It determines whether streamflow nudging is enabled, and if so, proceeds to handle USGS data ingestion. 
+
+Both of the following branches (BMI vs file input) share, as far as gage data is concerned, the task of reading and processing USGS timeslice files (which contain gage observations) and link these observations to stream segments in the model's network. The resulting dataframe (usgs_df) is used in streamflow nudging and, optionally, for constructing reservoir dataframes. The following parameter sets are relevant for usgs data assimilation:
+
+- `data_assimilation_parameters` (dict): Contains user-defined parameters related to data assimilation, such as the directory for USGS timeslice files and quality control settings.
+- `streamflow_da_parameters` (dict): Contains streamflow-specific data assimilation parameters, including the gage-segment crosswalk file.
+- `run_parameters` (dict): Contains configuration settings for running the model, such as the timestep (dt) and multiprocessing options (essentially important due to the cpu_pool).
+- `network` (object): Represents the hydrological network, including a DataFrame (link_gage_df) that links stream gages to stream segments.
+- `da_run` (list): List of usgs timeslice files that are processed during the data assimilation run.
+
+### NudgingDA class and usgs dataframe initialization - BMI
+
+In the NudgingDA initialization, in case BMI is to be used (**`not from_files`**), the BMI array usgs_Array is read, along with the corresponding time- and station indexing information (**`datesSecondsArray_usgs`** and **`stationStringLengthArray_usgs`**, respectively). Subsequently, the library **`bmi_array2df`** ("a2df") is used to unflatten the BMI array into **`_usgs_df`**, which is a member of NudgingDA:
+- **`a2df._unflatten_array`**
+- **`a2df._time_retrieve_from_arrays`**
+- **`a2df._stations_retrieve_from_arrays.`**
+
+### NudgingDA class and usgs dataframe initialization - From Files
+
+In the event of data ingestion from files, the helper function `_create_usgs_df` is called, which is responsible for creating a DataFrame (`usgs_df`) that contains USGS gage observations. After extracting some information such as folder paths from the input parameters, the function **`get_obs_from_timeslices`** from the nhd_io library is called, which is designed to read USGS observation data from timeslice files, process it, and output a dataframe containing the observations linked to the model's network segments or waterbodies. This function plays a crucial role in integrating real-world gage observations into hydrological models for tasks like streamflow data assimilation and model calibration. 
+
+Key parameters processed in `get_obs_from_timeslices` are:
+- **`crosswalk_df`** (DataFrame): dataframe containing a crosswalk that maps USGS gage IDs to model destination IDs (e.g., segment IDs or waterbody IDs).
+- **`timeslice_files`**: A list of file paths to the USGS timeslice files that contain the observation data.
+- **`qc_threshold`** (int): Quality control threshold; observations with quality flags below this value are considered invalid and are removed.
+- **`interpolation_limit`** (int): The maximum gap duration (in minutes) over which missing observations can be interpolated.
+- **`frequency_secs`** (int): The desired frequency (in seconds) at which observations should be resampled and interpolated.
+- **`cpu_pool`** (int): Number of CPU cores to use for parallel processing.
+
+Timeslice files are read in parallel processing, using the parallel function from the joblib library to enable parallel reading of multiple timeslice files. For each file in timeslice_files, the function _read_timeslice_file is called in parallel. The _read_timeslice_file function reads individual timeslice files and return two dataframes:
+- Observation dataframe: contains the actual gage observations.
+- Quality dataframe: contains quality flags corresponding to each observation.
+
+After reading, the function checks if all dataframes are empty (in which case it logs a debug message and returns an empty dataframe). If they are not all empty, the Observation and Quality DataFrames from all timeslice files are concatenated into two dataframes:
+- **`timeslice_obs_df`**: combined observation data.
+- **`timeslice_qual_df`**: combined quality flags.
+These observation and quality dataframes are then joined with the crosswalk dataframe and the gage ID (converted to strings), resulting in indexing by the crosswalk destination field, excluding non-numeric data (NaN).  
+
+Subsequently, quality control filtering consists of masking negative and out-of-range quality flags (setting to NaN), followed by resampling of the dataframe following the given **`frequency_secs`** using the **`interpolate()`** function with a limit set by **`interpolation_limit`**. The interpolation is conducted with the dataframe transposed to time indexing and back again after resampling. 
+
+### Resulting USGS data format
+
+The processed **`usgs_df`** containing the ingested USGS data has the following contents and format:
+
+- **Index**: Gage IDs from the geomodel.
+- **Columns**: Timestamps at the specified frequency (e.g., every 5 minutes).
+- **Data**: Interpolated USGS gage observations. In principle, any observations with quality flags below qc_threshold have been removed, however, the feature is not implemented at the moment. 
+
+An example structure of **`usgs_df`** follows:
+_____________________________________________________________________________________________________
+
+Destination ID       |       Timestamp 1    |       Timestamp 2       ...    |      Timestamp N
+Segment ID 1	     |   Observation Value  |	Observation Value     ...    |     Observation Value
+Segment ID 2	     |   Observation Value  |	Observation Value     ...    |     Observation Value
+...	             |         ...	    |        ...	      ...    |	        ...
+Segment ID M	     |   Observation Value  |	Observation Value     ...    |	   Observation Value
+
+______________________________________________________________________________________________________
+
+After each simulation run, the **`run_results`** are processed to update the **`last_obs_df`** based on new observations in **`update_after_compute`**, and **`usgs_df`** is updated for the next iteration of the data assimilation loop in **`update_for_next_loop`**. 
 
