@@ -106,15 +106,8 @@ The processed **`usgs_df`** containing the ingested USGS data has the following 
 - **Data**: Interpolated USGS gage observations. In principle, any observations with quality flags below qc_threshold have been removed, however, the feature is not implemented at the moment. 
 
 An example structure of **`usgs_df`** follows:
-_____________________________________________________________________________________________________
 
-Destination ID       |       Timestamp 1    |       Timestamp 2       ...    |      Timestamp N
-Segment ID 1	     |   Observation Value  |	Observation Value     ...    |     Observation Value
-Segment ID 2	     |   Observation Value  |	Observation Value     ...    |     Observation Value
-...	             |         ...	    |        ...	      ...    |	        ...
-Segment ID M	     |   Observation Value  |	Observation Value     ...    |	   Observation Value
-
-______________________________________________________________________________________________________
+![image](https://github.com/user-attachments/assets/40566f78-292d-403c-9090-38177bf42901)
 
 After each simulation run, the **`run_results`** are processed to update the **`last_obs_df`** based on new observations in **`update_after_compute`**, and **`usgs_df`** is updated for the next iteration of the data assimilation loop in **`update_for_next_loop`**. 
 
