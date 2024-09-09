@@ -144,3 +144,9 @@ Further, the reservoir_usgs_param_df and reservoir_usace_param_df persistence pa
 
 ### PersistenceDA class and usgs-/usace reservoir initialization - - From Files:
 
+For usgs data, some dataframes are created from network, as well as by resampling from the usgs datframe created in NudgingDA:
+- gage_lake_df: usgs_lake_gage_crosswalk, indexed to usgs gage ID
+- gage_link_df: link_gage_de, reindexed to gages
+- link_lake_df: crosswalk of segment- to lake IDs
+- usgs_df_15min: resampling regular usgs_df to 15 minutes. 
+
