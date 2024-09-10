@@ -142,11 +142,18 @@ The imported BMI arrays are processed using the library **`bmi_array2df`** ("a2d
 - **`a2df._stations_retrieve_from_arrays.`**
 Further, the reservoir_usgs_param_df and reservoir_usace_param_df persistence parameters dataframe are created.
 
-### PersistenceDA class and usgs-/usace reservoir initialization - - From Files:
+### PersistenceDA class and usgs-/usace reservoir initialization - From Files:
 
-For usgs data, some dataframes are created from network, as well as by resampling from the usgs datframe created in NudgingDA:
-- gage_lake_df: usgs_lake_gage_crosswalk, indexed to usgs gage ID
-- gage_link_df: link_gage_de, reindexed to gages
-- link_lake_df: crosswalk of segment- to lake IDs
-- usgs_df_15min: resampling regular usgs_df to 15 minutes. 
+For usgs data: if **`usgs_df`** has already been read in, the following dataframes are created from network, as well as by resampling from the usgs dataframe created in NudgingDA:
+- **`gage_lake_df`**: **`usgs_lake_gage_crosswalk`**, indexed to usgs gage ID
+- **`gage_link_df`**: **`link_gage_df`**, reindexed to gages
+- **`link_lake_df`**: crosswalk of segment- to lake IDs
+- **`usgs_df_15min`**: resampling regular **`usgs_df`** to 15 minutes, resulting in the **`reservoir_usgs_df`**. 
+The **`usgs_df`** dataframe is then subset and re-indexed to the lake IDs if they are available instead of network link IDs, and the dataframe **`reservoir_usgs_param_df`**, which will eventually hold the persistence parameters, is initialized.
+
+In the event that **`usgs_df`** does not exist yet, **`reservoir_usgs_df`** and **`reservoir_usgs_param_df`** are read in again in the function **`create_reservoir_df`**, which is a wrapper for the function **`get_obs_from_timeslices`** from the nhd_io library. The usgs timeslice list is passed to the latter through da_run as follows:
+**`reservoir_usgs_df, reservoir_usgs_param_df = _create_reservoir_df(data_assimilation_parameters, reservoir_da_parameters, streamflow_da_parameters,`**
+                        **`run_parameters, network, da_run, lake_gage_crosswalk = network.usgs_lake_gage_crosswalk, res_source = 'usgs')`**
+
+The equivalent usace reservoir dataframes are read in without first checking whether **`usgs_df`** already exists; the call to **`get_obs_from_timeslices`** through **`create_reservoir_df`** is analogous. 
 
