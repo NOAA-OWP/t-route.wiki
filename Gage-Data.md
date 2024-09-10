@@ -157,3 +157,5 @@ In the event that **`usgs_df`** does not exist yet, **`reservoir_usgs_df`** and 
 
 The equivalent usace reservoir dataframes are read in without first checking whether **`usgs_df`** already exists; the call to **`get_obs_from_timeslices`** through **`create_reservoir_df`** is analogous. 
 
+As in NudgingDA, the update_for_next_loop function is called for each iteration of the data assimilation loop in, where reservoir_usgs_param_df and reservoir_usace_param_df are updated. 
+
