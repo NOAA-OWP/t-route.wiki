@@ -15,6 +15,12 @@
   * [RFC Gages](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-RFC)
 ### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output#output-results-of-t-route)
+### Model Physics
+* [Physics Overview]
+* [Channel Routing]
+* [Streamflow Nudging]
+* [Reservoir Routing]
+* [Reservoir Outflow Data Assimilation]
 ### Technical References
 * 
 ### Tutorials
