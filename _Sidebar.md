@@ -5,7 +5,7 @@
 ### Configurations
 * Configuration File
 * National Water Model Operations
-### Inputs
+### Model Inputs and Preprocessing
 * [Summary](https://github.com/NOAA-OWP/t-route/wiki/Data-Ingestion)
 * Forcing
   * [Forcing Data](https://github.com/NOAA-OWP/t-route/wiki/Forcing-Data-and-Preprocessing)
@@ -13,7 +13,7 @@
 * Data Assimilation
   * [USGS/USACE Gages](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
   * [RFC Gages](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-RFC)
-### Outputs
+### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output#output-results-of-t-route)
 ### Technical References
 * 
