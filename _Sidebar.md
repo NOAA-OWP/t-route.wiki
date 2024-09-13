@@ -16,11 +16,11 @@
 ### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output#output-results-of-t-route)
 ### Model Physics
-* [Physics Overview]
-* [Channel Routing]
-* [Streamflow Nudging]
-* [Reservoir Routing]
-* [Reservoir Outflow Data Assimilation]
+* Physics Overview
+* Channel Routing
+* Streamflow Nudging
+* Reservoir Routing
+* Reservoir Outflow Data Assimilation
 ### Technical References
 * 
 ### Tutorials
