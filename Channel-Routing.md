@@ -31,6 +31,19 @@ c =  \frac{\sqrt{S_o}}{n}\left( -\frac{2}{3}R^\frac{5}{3}\frac{2\sqrt{1 + z^2}}{
 \end{align}
 $$   
 
+, where
+
+$$
+\begin{align}
+S_o &= \text{channel slope} \\
+n   &= \text{Manning's roughness coefficient} \\
+R   &= \text{hydraulic radius} \\
+z   &= \text{channel side slope} \\
+B_w &= \text{channel bottom width} \\
+h   &= \text{channel depth from channel bottom until bank-full depth} 
+\end{align}
+
+
 x = &lbrace;a + b&rbrace;
      
 $∂u/∂t = c² ∂²u/∂x²$
