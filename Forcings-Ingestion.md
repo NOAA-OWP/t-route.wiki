@@ -36,4 +36,31 @@ In this case, the format has to be csv, which is read in using **`get_ql_from_cs
 
 This option is the default if neither a folder **`qlat_input_folder`** nor an input file **`qlat_input_file`** is provided. In that case, the function creates a constant qlateral dataframe (**`qlat_const`**), where all lateral inflows are set to a constant value (default: 0). The dataframe is created with time steps (**`nts`** // **`qts_subdivisions`**) and segment IDs (**`segment_index`**).
 
+## Building forcing sets - V4
+
+### Build forcing file sets - V4
+
+In V4 mode, forcing sets are built within the **`AbstractNetwork`** class, after its initialization either through **`HYFeaturesNetwork`**, or **`NHDNetwork`**. The member function to build **`run_sets`** analogous to V3 is **`build_forcing_sets`**:
+
+- Parameter Extraction: 
+The function **`build_forcing_sets`** extracts the following parameters from the configuration dictionary **`forcing_parameters`**:
+   - **`qlat_forcing_sets`**: A pre-built set of forcing runs, if provided.
+   - **`qlat_input_folder`**: The folder containing the qlateral forcing files.
+   - **`nts`**: The total number of time steps in the simulation.
+   - **`max_loop_size`**: The maximum number of time steps or files that can be processed in one loop (default is 12).
+   - **`dt`**: The time step interval for the model.
+The function then verifies that the **`qlat_input_folder`** exists. If the folder does not exist or is not specified, the function halts.
+
+- Nexus File Conversion (if applicable):
+If the forcing files are of the type nex-*, and a binary folder is specified, the function converts these files to Parquet files using the helper function **`nex_files_to_binary`**. It updates **`forcing_parameters`** with the new folder with the Parquet files and file patterns after conversion. The conversion is from nex-csv files into binary Parquet files, which is conducted using another helper function **`rewrite_to_parquet`** based on pyarrow, which is called from within **`nex_files_to_binary`**. 
+
+- Assembly of the run sets:
+Depending on the input forcing configuration, the run_sets are built in one of the following three ways:
+
+  1) forcing_glob_filter is nex-*: the function retrieves all files from the qlat_input_folder that match the nex-* pattern. It reads the timestamp from the last row of the first file to determine the final_timestamp for the run and stores the list of all qlateral files along with the total number of time steps (nts) and the final_timestamp in a single run set. 
+
+  2) Forcing Sets Predefined (run_sets): run_sets are returned as is
+
+  3) qlat_input_folder is provided (and no forcing sets): a sorted list of forcing files is extracted from the input folder based on the forcing_glob_filter (e.g., *.CHRTOUT_DOMAIN1 or *NEXOUT), followed by the determination of the time step interval from the first two files to compute the time step between forcing files (dt_qlat). The number of subdivisions per time step (qts_subdivisions) is then calculated as the ratio of the qlateral forcing time interval (dt_qlat) to the model time step (dt), and the number of files needed to cover the full duration of the simulation (nfiles) is determined based on the total number of time steps (nts) and the subdivisions. The list of forcing files is built from the resulting datetime list, and the existence of all forcing files is verified. The run_sets are finally built in sets with each containing up to max_loop_size files. For each run set, the number of time steps (nts) is computed as the product of the number of files and qts_subdivisions. The timestamp for the last file in each set (final_timestamp) is extracted from the file’s metadata. The function loops through the forcing files in groups (up to max_loop_size at a time) and accumulates the total number of time steps processed, adding to the run_sets list until all the required files are processed.
+
 
