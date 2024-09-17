@@ -42,7 +42,7 @@ z   &= \text{channel side slope} \\
 B_w &= \text{channel bottom width} \\
 h   &= \text{channel depth from channel bottom until bank-full depth} 
 \end{align}
-
+$$
 
 x = &lbrace;a + b&rbrace;
      
