@@ -66,13 +66,21 @@ Applying the aforementioned equations, the Muskingum-Cunge (MC) algorithm search
 
 
 
+
 ### Implementation of the Muskingum-Cunge Method within T-Route
 
-The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90).  Integration of the Fortran code with Python using Cython involves several steps.
+The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90).  Integration of the Fortran kernel with Python using Cython involves several steps.
  
-#### 1. Generate C wrapper
+#### 1. Write a Fortran wrapper
 
-   [pyMCsingleSegStime_NoLoop.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/pyMCsingleSegStime_NoLoop.f90) is the Fortran code that is used to create a C-compatible wrapper. This wrapper helps to interface the Fortran code with Cython by providing C-callable functions.  
+   [pyMCsingleSegStime_NoLoop.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/pyMCsingleSegStime_NoLoop.f90) is the Fortran code that is used to create a C-compatible wrapper for the kernel. This wrapper helps to interface the Fortran code with Cython by providing C-callable functions.  
+
+#### 2. Compile Fortran kernel and Build the Extension
+
+ Use [compiler.sh](https://github.com/NOAA-OWP/t-route/blob/master/compiler.sh) to run [makefile](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/makefile) to compile the kernel and Fortran wrapper into shared libraries. 
+
+
+
 
 
 
