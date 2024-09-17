@@ -65,6 +65,7 @@ For overbank flow, the MC algorithm implemented within T-Route computes an [weig
 Applying the aforementioned equations, the Muskingum-Cunge (MC) algorithm searches for the water depth that minimizes [the difference](https://github.com/NOAA-OWP/t-route/blob/a0eaeab7b1d81a7a39fc150ea6c36b050fa0b4fa/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90#L328) between $Q_d^c$ and the uniform flow calculated using Manning's formula. This is achieved by repeatedly updating the water depth until the difference between successive approximations is within a desired tolerance or the maximum number of iterations is reached, employing the Secant method.
 
 
+
 ### Implementation of the Muskingum-Cunge Method within T-Route
 
 The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90).  Integration of the Fortran code with Python using Cython involves several steps.
