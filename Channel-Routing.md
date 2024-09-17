@@ -46,7 +46,11 @@ $$
 
 Assuming $\frac{dP}{dA} \approx 0$, The wave celerity for a wide rectangular floodplain  is 
 
-
+$$
+\begin{align}
+c =  \frac{\sqrt{S_o}}{n_cc}\left( \frac{5}{3}h_cc^\frac{2}{3} \right)   
+\end{align}
+$$   
 
 
 
