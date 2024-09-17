@@ -43,3 +43,19 @@ The configuration file contains an optional parameter (rfc_forecast_persist) tha
 
 
 ### Great Lakes
+
+* Current version of NWM (and t-route) forces all outflows from the Great Lakes to be zero due to the Weir Length parameter being set to zero.
+* Great Lakes are routed using level pool reservoir module.
+* No Data Assimilation in Great Lakes currently
+* USGS gauges exist at/near major inlets and outlets of Great Lakes, but some only provide daily values
+
+* Implementation of the Great Lakes data assimilation module within t-route
+* Lake Superior uses USGS gage 04127885
+* Lake Michigan/Huron uses USGS gage 04159130
+* Lake Erie uses Canadian gage 02HA013
+* Lake Ontario uses forecasted flows from the International Lake Ontario-St. Lawrence River Board.
+* Similar data assimilation methodology as persistence reservoirs (USGS/USACE)
+* Checks for new observations every hour
+* Persists previously assimilated flow for up to 11 days if no new observations are available
+* Defaults to climatological outflows when no good observations are available (obtained from USACE)
+
