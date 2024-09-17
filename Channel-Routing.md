@@ -27,7 +27,7 @@ The wave celerity for a trapezoidal main channel is
 
 $$
 \begin{align}
-c =  \sqrt{\frac{S_o}{n}}\left( -\frac{2}{3}R^\frac{5}{3}\frac{2\sqrt{1 + z^2}}{B_w + 2 z h} + \frac{5}{3}R^\frac{2}{3} \right)   
+c_m =  \sqrt{\frac{S_o}{n}}\left( -\frac{2}{3}R^\frac{5}{3}\frac{2\sqrt{1 + z^2}}{B_w + 2 z h} + \frac{5}{3}R^\frac{2}{3} \right)   
 \end{align}
 $$   
 
@@ -48,7 +48,7 @@ Assuming $\frac{dP}{dA} \approx 0$, The wave celerity for a wide rectangular flo
 
 $$
 \begin{align}
-c =  \sqrt{\frac{S_o}{n_f}}\left( \frac{5}{3}h_f^\frac{2}{3} \right)   
+c_f =  \sqrt{\frac{S_o}{n_f}}\left( \frac{5}{3}h_f^\frac{2}{3} \right)   
 \end{align}
 $$   
 
@@ -61,14 +61,11 @@ h_f &= \text{water depth after bank-full depth} \\
 \end{align}
 $$   
 
+For overbank flow, the MC algorithm implemented within T-Route computes an [weighted wave celerity](https://github.com/NOAA-OWP/t-route/blob/a0eaeab7b1d81a7a39fc150ea6c36b050fa0b4fa/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90#L251) by considering the celerities of the main channel and floodplain according to their relative areas.  The weighting is based on the ratio of the main channel flow area to the total flow area and the ratio of the floodplain flow area to the total flow area.
 
-
-
-
-
-
+ 
 x = &lbrace;a + b&rbrace;
-     
+    
 $∂u/∂t = c² ∂²u/∂x²$
 
 $$
