@@ -4,7 +4,7 @@ T-Route has currently implemented two channel routing methods: the Muskingum Cun
 
  $Q_d^c = C_1 Q_u^p + C_2 Q_u^c + C_3 Q_d^p + (dt \quad dx\quad ql)/D$
 
-, where $C_1 = \frac{C}{D}$
+, where $C_1 = \frac{c \quad (dt/dx) - 2X}{2(1-x) + c(dt/dx)}$
 
 Inline equation: $E = mc^2$
      
