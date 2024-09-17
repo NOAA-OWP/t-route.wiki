@@ -44,7 +44,7 @@ h   &= \text{channel depth from channel bottom until bank-full depth}
 \end{align}
 $$
 
-Assuming $\frac{dP}{dA} = 0$, The wave celerity for a wide rectangular floodplain  is 
+Assuming $\frac{dP}{dA} \approx 0$, The wave celerity for a wide rectangular floodplain  is 
 
 
 
