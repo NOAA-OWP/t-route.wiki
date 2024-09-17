@@ -27,7 +27,7 @@ The wave celerity for a trapezoidal main channel is
 
 $$
 \begin{align}
-c =  \frac{\sqrt{S_o}}{n}\left( -\frac{2}{3}R^\frac{5}{3}\frac{2\sqrt{1 + z^2}}{B_w + 2 z h} + \frac{5}{3}R^\frac{2}{3} \right)   
+c =  \sqrt{\frac{S_o}{n}}\left( -\frac{2}{3}R^\frac{5}{3}\frac{2\sqrt{1 + z^2}}{B_w + 2 z h} + \frac{5}{3}R^\frac{2}{3} \right)   
 \end{align}
 $$   
 
@@ -48,7 +48,7 @@ Assuming $\frac{dP}{dA} \approx 0$, The wave celerity for a wide rectangular flo
 
 $$
 \begin{align}
-c =  \frac{\sqrt{S_o}}{n_f}\left( \frac{5}{3}h_f^\frac{2}{3} \right)   
+c =  \sqrt{\frac{S_o}{n_f}}\left( \frac{5}{3}h_f^\frac{2}{3} \right)   
 \end{align}
 $$   
 
