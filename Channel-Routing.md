@@ -14,7 +14,11 @@ $$
 \begin{align}
 C_1 = \frac{c(dt/dx) - 2X}{2(1-x) + c(dt/dx)} \\        
 C_2 = \frac{c(dt/dx) + 2X}{2(1-x) + c(dt/dx)} \\
-C_3 = \frac{2(1-x) + c(dt/dx)}{2(1-x) + c(dt/dx)}
+C_3 = \frac{2(1-x) - c(dt/dx)}{2(1-x) + c(dt/dx)} \\
+D = K(1-X) + dt/2 \\
+c &= \text{wave celerity} \\
+K &= \text{parameter for the time for a wave to travel} \\
+X &= \text{weighting coefficient related to the effects of inflow and outflow on storage} \\
 \end{align}
 $$        
 
