@@ -31,9 +31,7 @@ c = \{ t + d \}
 \end{align}
 $$ 
 
-$$
-x = \{a + b\}
-$$ 
+x = &lbrace;a + b&rbrace
      
 $∂u/∂t = c² ∂²u/∂x²$
 
