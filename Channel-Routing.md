@@ -1,7 +1,0 @@
-## Background
-
-T-Route has currently implemented two channel routing methods: the Muskingum Cunge (MC) and a diffusive wave. In the MC, the flow in each segment at each time step is updated using a finite difference equation that is derived using a continuity equation and a storage equation. 
-
-
-Inline equation: $E = mc^2$
-
