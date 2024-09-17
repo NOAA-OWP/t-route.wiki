@@ -77,10 +77,27 @@ The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https:
 
    [pyMCsingleSegStime_NoLoop.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/pyMCsingleSegStime_NoLoop.f90) is the Fortran code that is used to create a C-compatible wrapper for the kernel. This wrapper helps to interface the Fortran code with Cython by providing C-callable functions.  
 
-#### 2. Compile Fortran kernel and Build the Extension
+#### 2. Compile Fortran kernel and Build Shared Library
 
  Use [compiler.sh](https://github.com/NOAA-OWP/t-route/blob/master/compiler.sh) to run [makefile](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/makefile) to compile the kernel and Fortran wrapper into shared libraries. 
 
+#### 3. Create a Cython Wrapper
+
+ Write a Cython wrapper file to interface with the compiled Fortran codes.  [reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/reach.pyx) is written in Python using Cython syntax.
+
+#### 4. Generate the Header File for Fortran
+  
+ [fortran_wrappers.pxd](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/fortran_wrappers.pxd) integrates the Fortran codes with C/C++ or Cython by providing the declarations for the Fortran functions that will be used in the C/C++ or Cython code.
+
+#### 5. Build Cython Extension Module
+
+ [setup.py](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/setup.py) compiles the Cython module and link it with the Fortran object files.
+
+#### 6. Use Cython Extension Module
+
+ [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/mc_reach.pyx) can now import and use the compiled Fortran compute kernel for the MC method in Cython.
+
+ 
 
 
 
