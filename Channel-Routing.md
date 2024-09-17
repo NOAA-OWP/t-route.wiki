@@ -22,7 +22,13 @@ X &= \text{weighting coefficient related to the effects of inflow and outflow on
 \end{align}
 $$        
 
+The wave celerity for the trapezoidal main channel is 
 
+$$
+\begin{align}
+c = \frac{\sqrt{S_o}{n}{t/d}  
+\end{align}
+$$ 
      
 $∂u/∂t = c² ∂²u/∂x²$
 
