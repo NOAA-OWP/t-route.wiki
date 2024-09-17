@@ -10,7 +10,7 @@ T-Route has currently implemented two channel routing methods: the Muskingum Cun
 
         $C_3 = \frac{2(1-x) + c(dt/dx)}{2(1-x) + c(dt/dx)}$        
 
-Inline equation: $E = mc^2$
+
      
 $∂u/∂t = c² ∂²u/∂x²$
 
