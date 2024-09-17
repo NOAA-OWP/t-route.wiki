@@ -26,7 +26,7 @@ The wave celerity for the trapezoidal main channel is
 
 $$
 \begin{align}
-c = \frac{\sqrt{S_o}{n}{t/d}}  
+c = \frac{\sqrt{S_o}}{n}{t/d}  
 \end{align}
 $$ 
      
