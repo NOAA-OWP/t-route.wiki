@@ -1,4 +1,4 @@
-## Background
+## Governing Equations of the Muskingum-Cunge Method in T-Route
 
 T-Route has currently implemented two channel routing methods: the Muskingum Cunge (MC) and a diffusive wave. The MC is applied to only a synthetic channel cross section that is a compound channel cross section with a trapezoidal main and rectangular floodplain.  The flow in each segment at each time step is updated using a finite difference equation that is derived using a continuity equation and a storage equation ([The NCAR WRF-Hydro Modeling System Technical Description](https://wrf-hydro.readthedocs.io/en/latest/model-physics.html)). 
 
@@ -65,6 +65,8 @@ For overbank flow, the MC algorithm implemented within T-Route computes an [weig
 
 Applying the aforementioned equations, the Muskingum-Cunge (MC) algorithm searches for the water depth that minimizes [the difference](https://github.com/NOAA-OWP/t-route/blob/a0eaeab7b1d81a7a39fc150ea6c36b050fa0b4fa/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90#L328) between $Q_d^c$ and the uniform flow calculated using Manning's formula. This is achieved by repeatedly updating the water depth until the difference between successive approximations is within a desired tolerance or the maximum number of iterations is reached, employing the Secant method.
 
+
+## Governing Equations of the Diffusive Wave Routing in T-Route
  
 x = &lbrace;a + b&rbrace;
     
