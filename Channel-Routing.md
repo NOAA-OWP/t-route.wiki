@@ -48,7 +48,7 @@ Assuming $\frac{dP}{dA} \approx 0$, The wave celerity for a wide rectangular flo
 
 $$
 \begin{align}
-c =  \frac{\sqrt{S_o}}{n_cc}\left( \frac{5}{3}h_cc^\frac{2}{3} \right)   
+c =  \frac{\sqrt{S_o}}{n_f}\left( \frac{5}{3}h_f^\frac{2}{3} \right)   
 \end{align}
 $$   
 
