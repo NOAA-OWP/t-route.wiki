@@ -31,7 +31,7 @@
 * [Channel Routing](https://github.com/NOAA-OWP/t-route/wiki/Channel-Routing)
 * Streamflow Nudging
 * [Reservoir Routing](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Routing)
-* Reservoir Outflow Data Assimilation
+* [Reservoir Outflow Data Assimilation](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation)
 ### Technical References
 * 
 ### Tutorials
