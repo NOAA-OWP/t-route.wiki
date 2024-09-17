@@ -36,7 +36,7 @@ $$
 $$
 \begin{align}
 S_o &= \text{channel slope} \\
-n   &= \text{Manning's roughness coefficient} \\
+n   &= \text{Manning's roughness coefficient for a main channel} \\
 R   &= \text{hydraulic radius} \\
 z   &= \text{channel side slope} \\
 B_w &= \text{channel bottom width} \\
@@ -51,6 +51,16 @@ $$
 c =  \sqrt{\frac{S_o}{n_f}}\left( \frac{5}{3}h_f^\frac{2}{3} \right)   
 \end{align}
 $$   
+
+, where
+
+$$
+\begin{align}
+n_f &= \text{Manning's roughness coefficient for a floodplain} \\
+h_f &= \text{water depth after bank-full depth} \\
+\end{align}
+$$   
+
 
 
 
