@@ -14,7 +14,13 @@ C_3 = \frac{2(1-x) + c(dt/dx)}{2(1-x) + c(dt/dx)}
 \end{align}
 $$        
 
-
+$$
+\begin{align}
+\frac{1}{2} &= \text{First fraction} \\
+\frac{3}{4} &= \text{Second fraction} \\
+\frac{5}{6} &= \text{Third fraction}
+\end{align}
+$$
      
 $∂u/∂t = c² ∂²u/∂x²$
 
