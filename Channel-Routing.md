@@ -1,4 +1,6 @@
-### Governing Equations of the Muskingum-Cunge Method in T-Route
+## 1. Muskingum-Cunge Method in T-Route
+
+### 1.1 Governing Equations of the Muskingum-Cunge Method in T-Route
 
 T-Route has currently implemented two channel routing methods: the Muskingum Cunge (MC) and a diffusive wave. The MC is applied to only a synthetic channel cross section that is a compound channel cross section with a trapezoidal main and rectangular floodplain.  The flow in each segment at each time step is updated using a finite difference equation that is derived using a continuity equation and a storage equation ([The NCAR WRF-Hydro Modeling System Technical Description](https://wrf-hydro.readthedocs.io/en/latest/model-physics.html)). 
 
@@ -67,7 +69,7 @@ Applying the aforementioned equations, the Muskingum-Cunge (MC) algorithm search
 
 
 
-### Implementation of the Muskingum-Cunge Method within T-Route
+### 1.2 Implementation of the Muskingum-Cunge Method within T-Route
 
 The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90).  Integration of the Fortran kernel with Python using Cython involves several steps.
  
