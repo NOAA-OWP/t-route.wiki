@@ -6,10 +6,8 @@ T-Route has currently implemented two channel routing methods: the Muskingum Cun
 
 , where $$
 \begin{align}
-C_1 = \frac{c(dt/dx) - 2X}{2(1-x) + c(dt/dx)} \\
-        
+C_1 = \frac{c(dt/dx) - 2X}{2(1-x) + c(dt/dx)} \\        
 C_2 = \frac{c(dt/dx) + 2X}{2(1-x) + c(dt/dx)} \\
-
 C_3 = \frac{2(1-x) + c(dt/dx)}{2(1-x) + c(dt/dx)}
 \end{align}
 $$        
