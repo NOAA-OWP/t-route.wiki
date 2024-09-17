@@ -63,6 +63,8 @@ $$
 
 For overbank flow, the MC algorithm implemented within T-Route computes an [weighted wave celerity](https://github.com/NOAA-OWP/t-route/blob/a0eaeab7b1d81a7a39fc150ea6c36b050fa0b4fa/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90#L251) by considering the celerities of the main channel and floodplain according to their relative areas.  The weighting is based on the ratio of the main channel flow area to the total flow area and the ratio of the floodplain flow area to the total flow area.
 
+Applying the aforementioned equations, the Muskingum-Cunge (MC) algorithm searches for the water depth that minimizes the difference between $Q_d^c$ and the uniform flow calculated using Manning's formula. This is achieved by repeatedly updating the water depth until the difference between successive approximations is within a desired tolerance or the maximum number of iterations is reached, employing the Secant method."
+
  
 x = &lbrace;a + b&rbrace;
     
