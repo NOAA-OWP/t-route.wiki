@@ -27,7 +27,7 @@ The wave celerity for the trapezoidal main channel is
 
 $$
 \begin{align}
-c = \Big{ \frac{-2}{3}R^\frac{5}{3} + 2 \Big}   
+c = \left( \frac{\sqrt{S_o}}{n}\frac{-2}{3}R^\frac{5}{3} \right)   
 \end{align}
 $$   
 
