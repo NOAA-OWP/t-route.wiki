@@ -67,8 +67,10 @@ Applying the aforementioned equations, the Muskingum-Cunge (MC) algorithm search
 
 ### Implementation of the Muskingum-Cunge Method within T-Route
 
-The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90).  Integration of the Fortran code with Python using Cython involves several steps. 
-1. Generate C wrapper
+The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/MCsingleSegStime_f2py_NOLOOP.f90).  Integration of the Fortran code with Python using Cython involves several steps.
+ 
+#### 1. Generate C wrapper
+
    [pyMCsingleSegStime_NoLoop.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/muskingum/pyMCsingleSegStime_NoLoop.f90) is the Fortran code that is used to create a C-compatible wrapper. This wrapper helps to interface the Fortran code with Cython by providing C-callable functions.  
 
 
