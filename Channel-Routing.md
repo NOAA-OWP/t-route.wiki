@@ -25,13 +25,9 @@ $$
 
 The wave celerity for the trapezoidal main channel is 
 
-$$
-\begin{align}
-$$
+
 c = &lbrace;\frac{-2}{3}R^\frac{5}{3} + 2&rbrace;  
-$$
-\end{align}
-$$ 
+
 
 x = &lbrace;a + b&rbrace;
      
