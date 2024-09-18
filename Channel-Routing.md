@@ -115,8 +115,7 @@ Q_d^c = C_1 Q_u^p + C_2 Q_u^p + C_3 Q_d^p + (dt \quad dx\quad ql)/D.
 \end{align}
 $$   
 
-, allowing each stream segment within a given sub-network domain to simultaneously perform the MC computation without waiting for the completions of $Q_d^c$ computations from all upstream segments. The short time assumption was initially implemented in T-Route, but the original design has not been fully realized.  The Cython function still performs the MC computation for each stream segment in a somewhat serial manner using the for loop of the `compute_reach_kernel` Cython function. It process each stream segment of a given reach sequentially, from upstream to downstream.  The short time assumption can be togggled on and off using the `assume_short_ts` parameter in the configuration YAML file.
-
+, allowing, in theory, each stream segment within a given sub-network domain to simultaneously perform the MC computation without waiting for the completions of $Q_d^c$ computations from all upstream segments. 
 
 
 ## 2. Diffusive Wave Routing in T-Route
