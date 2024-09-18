@@ -6,7 +6,7 @@ T-Route has currently implemented two channel routing methods: the Muskingum Cun
 
 $$
 \begin{align}
-Q_d^c = C_1 Q_u^p + C_2 Q_u^c + C_3 Q_d^p + (dt \quad dx\quad ql)/D
+Q_d^c = C_1 Q_u^p + C_2 Q_u^c + C_3 Q_d^p + (dt \times dx \times ql)/D
 \end{align}
 $$
 
@@ -103,7 +103,7 @@ In [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-rou
 
 $$
 \begin{align}
-Q_d^c = C_1 Q_u^p + C_2 Q_u^c + C_3 Q_d^p + (dt \quad dx\quad ql)/D
+Q_d^c = C_1 Q_u^p + C_2 Q_u^c + C_3 Q_d^p + (dt \times dx \times ql)/D
 \end{align}
 $$
 
@@ -111,7 +111,7 @@ becomes
 
 $$
 \begin{align}
-Q_d^c = C_1 Q_u^p + C_2 Q_u^p + C_3 Q_d^p + (dt \quad dx\quad ql)/D.
+Q_d^c = C_1 Q_u^p + C_2 Q_u^p + C_3 Q_d^p + (dt \times dx \times ql)/D.
 \end{align}
 $$   
 
