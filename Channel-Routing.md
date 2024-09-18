@@ -126,7 +126,7 @@ The governing equation of the diffusive wave routing within T-Route is
 
 $$
 \begin{align}
-$∂u/∂t = c² ∂²u/∂x²$
+∂Q∂Q/∂t/∂t + C∂Q/∂x = D∂²Q/∂x² + Cq_l
 \end{align}
 $$
 
