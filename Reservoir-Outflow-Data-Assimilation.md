@@ -4,13 +4,13 @@
 * [Great Lakes](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation/_edit#great-lakes)
 
 ### Persistence
-The module currently assimilates real-time data feeds for a selected number of reservoirs from the U.S. Geological Survey (USGS) and the U.S. Army Corps of Engineers (USACE) who have flow measurement gages at the reservoir outlets or immediately downstream of the reservoirs. For the USGS-persistence approach specifically, gages within 5 km of waterbodies and with a drainage area of waterbody outlet within 95% of the drainage area of gage were selected. This module replaces the normal [Level Pool routing](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Routing) for a particular reservoir that is selected to run as USGS-persistence or USACE-persistence reservoir object.
+The module currently assimilates real-time data feeds for a selected number of reservoirs from the U.S. Geological Survey (USGS) and the U.S. Army Corps of Engineers (USACE) who have flow measurement gages at the reservoir outlets or immediately downstream of the reservoirs. For the USGS-persistence approach specifically, gages within 5 km of waterbodies and with a drainage area of waterbody outlet within 95% of the drainage area of gage were selected. This module replaces the normal [Level Pool (LP) routing](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Routing) for a particular reservoir that is selected to run as USGS-persistence or USACE-persistence reservoir object.
 
 For use in the National Water Model, all persistence-type reservoirs will utilize the persistence (P) method for both the Standard and Extended Analysis and Assimilation (AnA) cycles/simulations. In forecast simulations, for each reservoir that is designated to run P, the observed discharge will be persisted for the full length of the forecast cycle. Based upon hydrological evaluations, each reservoir is designated to use P in either the Short-Range Forecasts (18 hours) only, Medium-Range Forecasts (10 days) only, or both types of forecasts. A reservoir will run level pool for the forecast mode that it is not designated to run P. The gage flow is persisted, but if the mass balance indicates waterbody storage will be exceeded, then the persisted flow will be adjusted to allow for higher releases. In addition, If waterbody storage would reach zero or below, the available water received from inflow is used to alter the release (i.e., outflow = inflow).
 
 ### RFC
 #### General Purpose and Functionality
-The purpose of this module is to ingest RFCs’ (River Forecast Centers) observed and forecasted reservoir releases into the Reservoir module in real-time. This utilizes the expertise that each RFC has for forecasting reservoirs in their domain. This module replaces the Level Pool (LP) object for a particular reservoir that is selected to run as RFC Forecast.
+The purpose of this module is to ingest RFCs’ (River Forecast Centers) observed and forecasted reservoir releases into the Reservoir module in real-time. This utilizes the expertise that each RFC has for forecasting reservoirs in their domain. This module replaces the LP object for a particular reservoir that is selected to run as RFC Forecast.
 
 #### Preprocessing RFC Observations and Forecasts 
 Each RFC will typically provide a time series feed of observations and forecasts for a particular set of reservoirs at least once per day. The observations are usually up to 48 hours in the past and up to 10 days in the future in relation to a T0 issue time. A preprocessing program will ingest this data feed and combine each reservoir’s observations and forecasts into a contiguous 12-day minimum time series array, consisting of a minimum of 2 days of observation values and a minimum of 10 days of forecast values. The majority of the time series arrays will be 12 days, though some RFCs may provide up to 3 days of observations or around 7 hours beyond 10 days of forecasts and one RFC will provide up to 15 days of forecasts. A maximum of 10 days will be assimilated into t-route.
@@ -43,19 +43,10 @@ The configuration file contains an optional parameter (rfc_forecast_persist) tha
 
 
 ### Great Lakes
-
-* Current version of NWM (and t-route) forces all outflows from the Great Lakes to be zero due to the Weir Length parameter being set to zero.
-* Great Lakes are routed using level pool reservoir module.
-* No Data Assimilation in Great Lakes currently
-* USGS gauges exist at/near major inlets and outlets of Great Lakes, but some only provide daily values
-
-* Implementation of the Great Lakes data assimilation module within t-route
+The LP method has been found to be insufficient at calculating outflows for the Great Lakes due to their size and complexity. A novel DA method utilizing USGS & Canadian gages, forecasts from the International Lake Ontario-St. Lawrence River Board, and climatological values has been implemented in t-route to provide outflows for Lakes Superior, Michigan-Huron (treated as 1 waterbody), Erie, and Ontario. The following observational sources are used:
 * Lake Superior uses USGS gage 04127885
 * Lake Michigan/Huron uses USGS gage 04159130
 * Lake Erie uses Canadian gage 02HA013
-* Lake Ontario uses forecasted flows from the International Lake Ontario-St. Lawrence River Board.
-* Similar data assimilation methodology as persistence reservoirs (USGS/USACE)
-* Checks for new observations every hour
-* Persists previously assimilated flow for up to 11 days if no new observations are available
-* Defaults to climatological outflows when no good observations are available (obtained from USACE)
+* Lake Ontario uses forecasted flows from the International Lake Ontario-St. Lawrence River Board
 
+The DA method is similar to [Persistence](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation#persistence) in that any good observation will be persisted for a period of time (defaults to 11 days) if no new observations are available. When the persistence time has been exceeded, or there are simply no valid observations to assimilate (DA module checks for new observations every hour of simulation time), monthly climatological outflows (obtained from USACE) will be used. 
