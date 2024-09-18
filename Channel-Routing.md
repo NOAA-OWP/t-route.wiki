@@ -126,7 +126,9 @@ The governing equation of the diffusive wave routing within T-Route is
 
 $$
 \begin{align}
-\frac{∂Q}{∂t} + C\frac{∂Q}{∂x} = D\frac{∂²Q}{∂x²} + Cq_l
+\frac{∂Q}{∂t} + C\frac{∂Q}{∂x} = D\frac{∂²Q}{∂x²} + Cq_l\\
+C   &= \text{wave celerity} \\
+D   &= \text{Diffusivity coefficient}
 \end{align}
 $$
 
