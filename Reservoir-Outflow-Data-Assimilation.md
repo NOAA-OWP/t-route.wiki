@@ -1,7 +1,7 @@
 ## Table of Contents
-* [Persistence](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation/_edit#persistence)
-* [RFC](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation/_edit#rfc)
-* [Great Lakes](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation/_edit#great-lakes)
+* [Persistence](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation#persistence)
+* [RFC](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation#rfc)
+* [Great Lakes](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Outflow-Data-Assimilation#great-lakes)
 
 ### Persistence
 The module currently assimilates real-time data feeds for a selected number of reservoirs from the U.S. Geological Survey (USGS) and the U.S. Army Corps of Engineers (USACE) who have flow measurement gages at the reservoir outlets or immediately downstream of the reservoirs. For the USGS-persistence approach specifically, gages within 5 km of waterbodies and with a drainage area of waterbody outlet within 95% of the drainage area of gage were selected. This module replaces the normal [Level Pool (LP) routing](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Routing) for a particular reservoir that is selected to run as USGS-persistence or USACE-persistence reservoir object.
