@@ -84,7 +84,7 @@ The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https:
 
 #### 3) Create a Cython Wrapper
 
- Write a Cython wrapper file to interface with the compiled Fortran codes.  [reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/reach.pyx) is written in Python using Cython syntax.
+ Write a Cython wrapper file to interface with the compiled Fortran codes.  [reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/reach.pyx) is written in Python using Cython syntax to build the Cython extension module for the compute kernel.
 
 #### 4) Generate the Header File for Fortran
   
@@ -161,5 +161,29 @@ $$
 
 Hence, Q is computed from upstream to downstream, followed by computing y from downstream to upstream at each time step, and this process repeats until the end of the simulation period. 
 
+### 2.2 Implementation of the Diffusive Wave Routing within T-Route
+
+The Fortran compute kernel of the diffusive wave is [diffusive.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/diffusive/diffusive.f90).  Integration of the Fortran kernel with Python using Cython involves several steps:
+ 
+
+#### 1) Write a Fortran wrapper
+
+ [pydiffusive.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/diffusive/diffusive.f90) is the Fortran code that is used to create a C-compatible wrapper for the kernel. This wrapper helps to interface the Fortran code with Cython by providing C-callable functions.  
+
+#### 2) Compile Fortran kernel and Build Shared Library
+
+ Use [compiler.sh](https://github.com/NOAA-OWP/t-route/blob/master/compiler.sh) to run [makefile](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/diffusive/makefile) to compile the kernel and Fortran wrapper into shared libraries. 
+
+#### 3) Create a Cython Wrapper
+
+ Write a Cython wrapper file to interface with the compiled Fortran codes. [diffusive.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/diffusive.pyx) is written in Python using Cython syntax to build the Cython extension module for the compute kernel.
+
+#### 4) Generate the Header File for Fortran
+  
+ [fortran_wrappers.pxd](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/fortran_wrappers.pxd) and [pydiffusive.h](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/pydiffusive.h) integrates the Fortran codes with C/C++ or Cython by providing the declarations for the Fortran functions that will be used in the C/C++ or Cython code.
+
+#### 5) Build Cython Extension Module
+
+ [setup.py](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/setup.py) compiles the Cython module and link it with the Fortran object files.
 
 
