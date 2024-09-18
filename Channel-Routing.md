@@ -155,7 +155,7 @@ $$
 
 $$
 \begin{align}
-y_i(t+1) = y_{i+1}(t+1) + \left| S_f \right|  \Delta x  \\
+y_i(t+1) = y_{i+1}(t+1) + \left| S_f \right|  \Delta x sign(Q_i^{n+1}) 
 \end{align}
 $$
 
