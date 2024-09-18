@@ -134,7 +134,7 @@ $$
 
 $$
 \begin{align}
-C = \frac{5/3 \left| S_f \right|^{0.3} \left| Q \right|^{0.4}}{B^{0.4}{\frac{1}{S_k}}^{0.6} \\
+C = \frac{5/3 \left| S_f \right|^{0.3} \left| Q \right|^{0.4}}{B^{0.4}{\frac{1}{S_k}}^{0.6}} \\
 D   &= \text{diffusivity coefficient}
 \end{align}
 $$
