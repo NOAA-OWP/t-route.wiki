@@ -16,7 +16,7 @@
 
 ### Configurations
 * Configuration File
-* National Water Model Operations
+* [National Water Model Operations](https://github.com/NOAA-OWP/t-route/wiki/National-Water-Model-Operations)
 ### Model Inputs and Preprocessing
 * [Summary](https://github.com/NOAA-OWP/t-route/wiki/Data-Ingestion)
 * Forcing
