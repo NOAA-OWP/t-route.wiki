@@ -27,17 +27,23 @@ The helper function **`read_DFlow_output`** creates a coastal dataframe as follo
 
 ### Import of SCHISM data - already subset and relative time
 - _Base Date Extraction_: The base_date is extracted from the dataset's time attribute for later correction of the time column in the dataframe, converting it into a datetime object. 
-- _Elevation Data Retrieval_: Elevation data are extracted from the dataset (ds['elevation']) for the nodes specified in the coastal_hy_crosswalk, and converted into a dataframe (elevation_df).
+- _Elevation Data Retrieval_: Elevation data are extracted from the dataset (**`ds['elevation']`**) for the nodes specified in the **`coastal_hy_crosswalk`**, and converted into a dataframe (**`elevation_df`**).
 - _Check for empty dataframe_: If no valid nodes are found in the crosswalk, an empty dataframe is returned.
 - _Node Replacement_: The SCHISM node IDs are replaced with HYFeatures segment IDs from the crosswalk by repeating the list of segment IDs to match the length of the dataframe.
-- _Depth Data Retrieval_: Depth data are extracted from the dataset (ds['depth']) for the same nodes and converted into another dataframe (depth_df), and the node IDs are replaced with the corresponding HYFeatures segment IDs.
+- _Depth Data Retrieval_: Depth data are extracted from the dataset (**`ds['depth']`**) for the same nodes and converted into another dataframe (**`depth_df`**), and the node IDs are replaced with the corresponding HYFeatures segment IDs.
 - _Merge and Calculate Water Depth_: The elevation and depth dataframes are merged on the link (HYFeatures segment ID), whereas the water depth is calculated by summing the elevation and depth columns. The elevation and depth columns are dropped, leaving only the waterdepth column.
 - _Time Adjustment_: The function adjusts the time column by converting the time values (in seconds) into timedelta objects and adding them to the base date.
-- _Final Formatting_: The dataframe is restructured so that the rows represent locations (link), and the columns represent timestamps. Missing values are filled with NaN. The base_date column is dropped as it is no longer needed.
+- _Final Formatting_: The dataframe is restructured so that the rows represent locations (link), and the columns represent timestamps. Missing values are filled with NaN. The **`base_date`** column is dropped as it is no longer needed.
 
 ### Import of SCHISM data - non-subset model and absolute time
-
-
-
+- _Dataset Cleanup_: Unnecessary variables are removed (**`SCHISM_hgrid_node_x`** and **`SCHISM_hgrid_node_y`**) from the dataset (**`ds`**).
+- _Node ID Crosswalk Mapping_: The node IDs (**`nodeID`**) are mapped to the corresponding indices in the dataset using a dictionary (**`idmap`**).
+- _Node Selection_: The function iterates over the keys from **`coastal_hy_crosswalk`** (SCHISM node IDs) and checks if they exist in the dataset's **`nodeID`** list. If a match is found, it appends the dataset’s corresponding node index (**`idSelect`**) and the HYFeatures segment ID (**`idHySelect`**).
+- _Empty dataframe Check_: If no valid nodes from the crosswalk are present, the function returns an empty dataframe.
+- _Elevation Data Retrieval_: If valid nodes are found, the elevation data are retrieved for the selected node indices (**`idSelect`**) from the dataset (d**`s2['elevation']`**). This data is converted into a dataframe (**`elevation_df`**).
+- _Replace SCHISM Nodes with HYFeatures IDs_: The function replaces SCHISM node indices in the elevation dataframe with the corresponding HYFeatures segment IDs from **`idHySelect`**. It repeats the list of HYFeatures IDs to match the length of the dataframe.
+- _Depth Data Retrieval_: Depth data are retrieved for the same node indices, converted into the depth dataframe **`depth_df`**, and the SCHISM node indices are replaced with HYFeatures segment IDs (**`idSelect`**).
+- Combine Elevation and Depth Data: The elevation- and depth- dataframes are merged on the link (HYFeatures segment ID), and the water depth is calculated by summing the elevation and depth columns. Afterward, the **`elevation`**, **`depth`**, **`node_x`**, and **`node_y`** columns are dropped, leaving only the waterdepth column.
+- Reformat dataframe: The dataframe is restructured so that rows represent locations (**`link`**, corresponding to HYFeatures segments), and columns represent timestamps. Missing values are filled with NaN.
 
 
