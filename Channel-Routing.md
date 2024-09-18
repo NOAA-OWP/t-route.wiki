@@ -139,15 +139,23 @@ D = \frac{Q}{2 S_f B}
 \end{align}
 $$
 
+with 
+
 $$
 \begin{align}
+S_f &= \text{energy slope} \\
+B   &= \text{water top width} \\
+S_k &= \text{inverse of Manning's n}\\
 C   &= \text{wave celerity} \\
 D   &= \text{diffusivity coefficient}
 \end{align}
 $$
 
  
-x = &lbrace;a + b&rbrace;
+
+
+
+
     
 $∂u/∂t = c² ∂²u/∂x²$
 
