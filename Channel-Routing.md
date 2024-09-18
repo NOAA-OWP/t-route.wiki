@@ -155,17 +155,11 @@ $$
 
 $$
 \begin{align}
-y_i(t+1) = y_{i+1}(t+1) + \left| S_f \right| \times \Delta x \times sign(Q_i^{n+1}) 
+y_i(t+1) = y_{i+1}(t+1) + \left| S_f \right| \times \Delta x \times sign(Q_i^{n+1}). 
 \end{align}
 $$
 
+Hence, Q is computed from upstream to downstream, followed by computing y from downstream to upstream at each time step, and this process repeats until the end of the simulation period. 
 
 
 
-
-    
-$∂u/∂t = c² ∂²u/∂x²$
-
-$$
-\( x = \{a + b\} \)
-$$ 
