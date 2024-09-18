@@ -134,8 +134,15 @@ $$
 
 $$
 \begin{align}
+C = \frac{5/3 \left| S_f \right|    } \\
+D   &= \text{diffusivity coefficient}
+\end{align}
+$$
+
+$$
+\begin{align}
 C   &= \text{wave celerity} \\
-D   &= \text{Diffusivity coefficient}
+D   &= \text{diffusivity coefficient}
 \end{align}
 $$
 
