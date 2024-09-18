@@ -111,7 +111,7 @@ becomes
 
 $$
 \begin{align}
-Q_d^c = C_1 Q_u^p + C_2 Q_u^p + C_3 Q_d^p + (dt \quad dx\quad ql)/D
+Q_d^c = C_1 Q_u^p + C_2 Q_u^p + C_3 Q_d^p + (dt \quad dx\quad ql)/D.
 \end{align}
 $$   
 
@@ -121,10 +121,16 @@ $$
 
 ## 2. Diffusive Wave Routing in T-Route
 
+### 2.1 Governing Equations of the Diffusive Wave in T-Route
 
+The governing equation of the diffusive wave routing within T-Route is
 
+$$
+\begin{align}
+$∂u/∂t = c² ∂²u/∂x²$
+\end{align}
+$$
 
-### Governing Equations of the Diffusive Wave Routing in T-Route
  
 x = &lbrace;a + b&rbrace;
     
