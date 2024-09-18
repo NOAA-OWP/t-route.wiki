@@ -50,7 +50,7 @@ The configuration file contains an optional parameter (rfc_forecast_persist) tha
 
 
 ### Great Lakes
-The LP method has been found to be insufficient at calculating outflows for the Great Lakes due to their size and complexity. A novel DA method utilizing USGS & Canadian gages, forecasts from the International Lake Ontario-St. Lawrence River Board, and climatological values has been implemented in t-route to provide outflows for Lakes Superior, Michigan-Huron (treated as 1 waterbody), Erie, and Ontario. The following observational sources are used:
+The LP method has been found to be insufficient at calculating outflows for the Great Lakes due to their size and complexity. A novel DA method utilizing USGS & Canadian gages, forecasts from the International Lake Ontario-St. Lawrence River Board, and climatological values has been implemented in t-route to provide outflows for Lakes Superior, Michigan-Huron (treated as a single waterbody), Erie, and Ontario. The following observational sources are used:
 * Lake Superior uses USGS gage 04127885
 * Lake Michigan/Huron uses USGS gage 04159130
 * Lake Erie uses Canadian gage 02HA013
