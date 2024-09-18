@@ -187,3 +187,6 @@ The Fortran compute kernel of the diffusive wave is [diffusive.f90](https://gith
  [setup.py](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/setup.py) compiles the Cython module and link it with the Fortran object files.
 
 
+
+Since the hydraulic values of each stream segment's channel cross-section remain constant throughout the entire simulation, the lookup table should be computed only once at the beginning to reduce overall compute time.
+
