@@ -99,7 +99,7 @@ The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https:
  [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/mc_reach.pyx) can now import and use the compiled Fortran compute kernel for the MC method in Cython.
 
  
-In [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/mc_reach.pyx), the MC extension module `troute.routing.fast_reach.reach` is executed within `compute_reach_kernel` Cython function.  To facilitate parallel computing, T-Route originally employed an assumption that $Q_u^c$ stays the same as $Q_u^p$ over a short time interval. As a result, the original finite difference equation
+In [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/mc_reach.pyx), the MC extension module `troute.routing.fast_reach.reach` is executed within the `compute_reach_kernel` Cython function.  To facilitate parallel computing, T-Route originally made the assumption that $Q_u^c$ remain the same as $Q_u^p$ over a short time interval. As a result, the original finite difference equation
 
 $$
 \begin{align}
@@ -115,7 +115,7 @@ Q_d^c = C_1 Q_u^p + C_2 Q_u^p + C_3 Q_d^p + (dt \quad dx\quad ql)/D
 \end{align}
 $$   
 
-, allowing each and every stream segment of a given sub-network domain not to wait until the completions of computing $Q_d^c$ of its all upstream segments. 
+, allowing each stream segment within a given sub-network domain to simultaneously perform the MC computation without waiting for the completions of $Q_d^c$ computations from all upstream segments. 
 
 
 
