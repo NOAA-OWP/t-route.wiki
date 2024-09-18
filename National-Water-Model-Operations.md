@@ -1,5 +1,5 @@
 ### Summary
-The operational National Water Model operates in both a forecast mode and a retrospective mode (analysis and assimilation). Each of these modes have 3 configurations based on simulation duration, resulting in 6 unique configurations:
+The operational National Water Model for CONUS operates in both a forecast mode and a retrospective mode (analysis and assimilation). Each of these modes have 3 configurations based on simulation duration, resulting in 6 unique configurations:
 * [Standard Analysis and Assimilation](https://github.com/NOAA-OWP/t-route/wiki/National-Water-Model-Operations#standard-analysis-and-assimilation)
 * [Extended Analysis and Assimilation](https://github.com/NOAA-OWP/t-route/wiki/National-Water-Model-Operations#extended-analysis-and-assimilation)
 * [Long Range Analysis and Assimilation](https://github.com/NOAA-OWP/t-route/wiki/National-Water-Model-Operations#long-range-analysis-and-assimilation)
