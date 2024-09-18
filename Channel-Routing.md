@@ -151,7 +151,7 @@ D   &= \text{diffusivity coefficient}
 \end{align}
 $$
 
- The partial differential equation is solved using the Crank-Nicolson scheme to non-uniform space grids, combined with an adapted Talyor series and Hermite Interpolation method. This approach is referred to as [Crank-Nicolson over Space (CNS)](https://doi.org/10.1111/1752-1688.13080).  Using the values of $C$ and $D$ computed from the previous time step, the subroutine 'mesh_diffusive_forward' for CNS in [diffusive.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/diffusive/diffusive.f90) computes Q at each compute node for the subsequent time step, with the computation progressing from upstream to downstream.   
+ The partial differential equation is solved using the Crank-Nicolson scheme to non-uniform space grids, combined with an adapted Talyor series and Hermite Interpolation method. This approach is referred to as [Crank-Nicolson over Space (CNS)](https://doi.org/10.1111/1752-1688.13080).  Using the values of $C$ and $D$ computed from the previous time step, `Subroutine mesh_diffusive_forward` for CNS in [diffusive.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/diffusive/diffusive.f90) computes Q at each compute node for the subsequent time step, with the computation progressing from upstream to downstream.   
 
 
 
