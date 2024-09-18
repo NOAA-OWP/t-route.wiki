@@ -96,10 +96,10 @@ The Fortran compute kernel of the MC is [MCsingeSegStime_f2py_NOLOOP.f90](https:
 
 #### 6) Use Cython Extension Module
 
- [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/mc_reach.pyx) can now import and use the >compiled Fortran compute kernel for the MC method in Cython.
+ [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/mc_reach.pyx) can now import and use the compiled Fortran compute kernel for the MC method in Cython.
 
  
-
+In [mc_reach.pyx](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/fast_reach/mc_reach.pyx), the MC extension module troute.routing.fast_reach.reach is executed within compute_reach_kernel Cython function.  To facilitate parallel computing, T-Route originally employed an assumption that Q_u^c stays the same as Q_u^p over a short time interval.   
 
 
 
