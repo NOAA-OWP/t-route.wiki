@@ -151,7 +151,14 @@ D   &= \text{diffusivity coefficient}
 \end{align}
 $$
 
- The partial differential equation is solved using the Crank-Nicolson scheme to non-uniform space grids, combined with an adapted Talyor series and Hermite Interpolation method. This approach is referred to as [Crank-Nicolson over Space (CNS)](https://doi.org/10.1111/1752-1688.13080).  Using the values of $C$ and $D$ computed from the previous time step, `Subroutine mesh_diffusive_forward` for CNS in [diffusive.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/diffusive/diffusive.f90) computes Q at each compute node for the subsequent time step, with the computation progressing from upstream to downstream.   
+ The partial differential equation is solved using the Crank-Nicolson scheme to non-uniform space grids, combined with an adapted Talyor series and Hermite Interpolation method. This approach is referred to as [Crank-Nicolson over Space (CNS)](https://doi.org/10.1111/1752-1688.13080).  Using the values of $C$ and $D$ computed from the previous time step, the subroutine `mesh_diffusive_forward` for CNS in [diffusive.f90](https://github.com/NOAA-OWP/t-route/blob/master/src/kernel/diffusive/diffusive.f90) computes Q at each compute node for the subsequent time step, with the computation progressing from upstream to downstream.  Once the Q computation reaches the tailwater of a sub-network at a given time step, the process `mesh_diffusive_backward` then computes water depth using the computed Q values and the downstream boundary condition for water depth, with the computation now progressing from upstream to downstream. The equation used is
+
+$$
+\begin{align}
+y_i(t+1) = y_{i+1}(t+1) + \left| S_f \right|  \Delta x  \\
+\end{align}
+$$
+
 
 
 
