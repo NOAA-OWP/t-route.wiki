@@ -27,7 +27,6 @@
 ### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output#output-results-of-t-route)
 ### Model Physics
-* Physics Overview
 * [Channel Routing](https://github.com/NOAA-OWP/t-route/wiki/Channel-Routing)
 * Streamflow Nudging
 * [Reservoir Routing](https://github.com/NOAA-OWP/t-route/wiki/Reservoir-Routing)
