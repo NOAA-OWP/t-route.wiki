@@ -23,11 +23,14 @@ If any location in the discharge array falls outside of the bounds of what can b
 
 The preprocessing program creates a boolean array of equal size to each discharge array that indicates whether or not its corresponding discharge is a synthetic value. Any directly sampled discharge matching in time from the original raw data is not synthetic, and any interpolated or persisted discharge without a matching value in time from the original raw data is synthetic. Below are diagrams to demonstrate these preprocessing methods.
 
-![RFC methods for filling in missing hourly array values](https://github.com/user-attachments/assets/512ff0be-4188-4ef0-9f8b-705c63bc6457)
+| ![RFC methods for filling in missing hourly array values](https://github.com/user-attachments/assets/512ff0be-4188-4ef0-9f8b-705c63bc6457) |
+|-|
 
-![RFC persisting an obs to the past](https://github.com/user-attachments/assets/45e78ed8-fc63-432a-a6a3-c6b86015d6a9)
+| ![RFC persisting an obs to the past](https://github.com/user-attachments/assets/45e78ed8-fc63-432a-a6a3-c6b86015d6a9) |
+|-|
 
-![RFC persisting forecast discharges forward](https://github.com/user-attachments/assets/6d622e8e-bc78-4783-bc55-b4b2ee848c40)
+| ![RFC persisting forecast discharges forward](https://github.com/user-attachments/assets/6d622e8e-bc78-4783-bc55-b4b2ee848c40) |
+|-|
 
 Finally, the preprocessing program creates a unique time series NetCDF file (e.g., 2020-02-26_12.60min.BSGA4.RFCTimeSeries.ncdf) with the RFC Reservoir ID and the T0 issue time in the filename for each reservoir. This program runs and produces new NetCDF files whenever an RFC uploads a new set of observations and forecasts. 
 
