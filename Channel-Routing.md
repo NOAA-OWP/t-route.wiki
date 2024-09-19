@@ -199,6 +199,8 @@ This approach reflects the computation direction for channel routing methods, su
 
 Conversely, when computation from downstream to upstream is required—such as in calculating water depth based on downstream boundary conditions—the computation direction is reversed, starting from reaches with the least junction order and progressing to those with the highest.
 
+Table 1 shows what's inside of `frnw_g`.  The row index of the table is identical to the sequence in which the diffusive wave routing is applied.  The first column shows the number of compute nodes of a stream reach that is one greater than the number of stream segments within a reach. This is because the compute node consists of terminal points of segments 
+
 
 Since the hydraulic values of each stream segment's channel cross-section remain constant throughout the entire simulation, the lookup table should be computed only once at the beginning to reduce overall compute time.
 
