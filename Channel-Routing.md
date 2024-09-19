@@ -186,7 +186,7 @@ The Fortran compute kernel of the diffusive wave is [diffusive.f90](https://gith
 
  [setup.py](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/setup.py) compiles the Cython module and link it with the Fortran object files.
 
-### 2.2 Channel Connectivity Crosswalk Between Python and Fortran
+### 2.3 Channel Connectivity Crosswalk Between Python and Fortran
 
 While the MC method obtains channel network connectivity information, including flow direction, from [reach extension module](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-network/troute/network/reach.pyx) at every time step, the diffusive wave routing retrieves this information from `frnw_g` in [diffusive_utils_v02.py](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/diffusive_utils_v02.py) at the start of the simulation. It then maintains this information, along with channel geometry data, within the Fortran compute kernel for the entire duration of the simulation.
 
@@ -208,7 +208,7 @@ The second column indicates the reach index of the reach immediately downstream 
 The third column indicates the total number of upstream reaches converging at the upstream terminal point of the reach associated with the row index. When this number is greater than one, additional columns are included, each representing the reach index of one of the upstream reaches.
 
 
-
+## 3. Hybrid Routing within T-Route
 
 
 
