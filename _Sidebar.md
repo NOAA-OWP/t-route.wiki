@@ -33,6 +33,7 @@
   * [RFC Gages](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-RFC)
 ### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output)
+* [Output Visualizer](https://github.com/NOAA-OWP/t-route/wiki/Output-Visualizer)
 
 ### Model Physics
 * [Channel Routing](https://github.com/NOAA-OWP/t-route/wiki/Channel-Routing)
