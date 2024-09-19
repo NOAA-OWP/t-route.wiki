@@ -186,6 +186,11 @@ The Fortran compute kernel of the diffusive wave is [diffusive.f90](https://gith
 
  [setup.py](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/setup.py) compiles the Cython module and link it with the Fortran object files.
 
+While the MC method obtains channel network connectivity information, including flow direction, from [reach extension module](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-network/troute/network/reach.pyx) at every time step, the diffusive wave routing retrieves this information from `frnw_g` in [diffusive_utils_v02.py](https://github.com/NOAA-OWP/t-route/blob/master/src/troute-routing/troute/routing/diffusive_utils_v02.py) at the start of the simulation. It then maintains this information, along with channel geometry data, within the Fortran compute kernel for the entire duration of the simulation.
+
+   
+![image](https://github.com/user-attachments/assets/0c6344d3-a00d-4b22-97b5-59ee94f4409f)
+
 
 
 Since the hydraulic values of each stream segment's channel cross-section remain constant throughout the entire simulation, the lookup table should be computed only once at the beginning to reduce overall compute time.
