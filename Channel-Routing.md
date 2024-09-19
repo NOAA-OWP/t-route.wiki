@@ -191,7 +191,14 @@ While the MC method obtains channel network connectivity information, including 
    
 ![image](https://github.com/user-attachments/assets/0c6344d3-a00d-4b22-97b5-59ee94f4409f)
 
-In Figure 1, each stream reach is assigned an integer number based on `frnw_g`, representing the sequence in which the diffusive wave routing is applied. Each reach is colored differently according to its own stream junction number.  The stream junction is a confluence location where stream reaches converges to.   
+In Figure 1, each stream reach is assigned an integer number based on frnw_g, indicating the sequence in which the diffusive wave routing is applied. Each reach is colored differently according to its respective stream junction number. A stream junction is a confluence point where two or more stream reaches meet and combine their flow. The stream junction order reflects the total number of stream junctions downstream of a given reach.
+
+Reaches with indices from 1 to 6 share a common junction order of four and do not transfer water to each other. As a result, channel routing can be applied to these reaches either simultaneously or serially. Once channel routing for the reaches with a junction order of four is complete, routing for the reaches with one less junction order—those with indices from 7 to 11—follows. Similarly, these reaches can also be computed either simultaneously or serially. This process continues until channel routing is applied to reaches with a junction order of zero.   
+
+This approach reflects the computation direction for channel routing methods, such as the Muskingum-Cunge (MC) and diffusive wave methods used within T-Route, which moves from upstream to downstream. This direction ensures that flow calculations for upstream reaches are completed before those for downstream reaches.
+
+Conversely, when computation from downstream to upstream is required—such as in calculating water depth based on downstream boundary conditions—the computation direction is reversed, starting from reaches with the least junction order and progressing to those with the highest.
+
 
 Since the hydraulic values of each stream segment's channel cross-section remain constant throughout the entire simulation, the lookup table should be computed only once at the beginning to reduce overall compute time.
 
