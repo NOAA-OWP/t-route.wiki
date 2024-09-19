@@ -191,7 +191,7 @@ While the MC method obtains channel network connectivity information, including 
    
 ![image](https://github.com/user-attachments/assets/0c6344d3-a00d-4b22-97b5-59ee94f4409f)
 
-
+In Figure 1, each stream reach is assigned an integer number based on `frnw_g`, representing the sequence in which the diffusive wave routing is applied. Each reach is colored differently according to its own stream junction number.  The stream junction is a confluence location where stream reaches converges to.   
 
 Since the hydraulic values of each stream segment's channel cross-section remain constant throughout the entire simulation, the lookup table should be computed only once at the beginning to reduce overall compute time.
 
