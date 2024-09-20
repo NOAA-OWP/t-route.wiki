@@ -210,9 +210,12 @@ The third column indicates the total number of upstream reaches converging at th
 
 ## 3. Hybrid Routing within T-Route
 
-Currently, the hybrid routing methodology in T-Route allows for the dynamic exchange of output between the Muskingum-Cunge (MC) and reservoir modules during each real-time computation step. Following this, the diffusive wave module is executed separately on the diffusive channel domain, overwriting the previously computed results with the more accurate diffusive wave output. This methodology is applied to a diffusive domain that is only downstream of the domain of the MC and reservoir modules. Otherwise, a non-diffusive domain downstream that is located downstream of a diffusive domain never receives the new outflow from the upstream diffusive domain.         
+Currently, the hybrid routing methodology in T-Route allows for the dynamic exchange of output between the Muskingum-Cunge (MC) and reservoir modules during each real-time computation step. Following this, the diffusive wave module is executed separately on the diffusive channel domain, overwriting the previously computed results with the more accurate diffusive wave output. This approach is applied specifically to diffusive domains that are downstream of MC and reservoir domains. However, if a non-diffusive domain is situated downstream of a diffusive domain, it does not received the updated outflow from the upstream diffusive domain. This issue is illustrated in Figure 2.  In the diagram illustrating the sequential execution, the reaches marked with red circle do not receive updated flow from the upstream diffusive domain, even though the flow values in the light blue domain has been updated by the diffusive wave output.  
+
 
 ![image](https://github.com/user-attachments/assets/92b58600-aac9-4702-b80d-f2d06081e590)
 
+
+However, [a prototype](https://github.com/NOAA-OWP/t-route/pull/840) that fully integrates the diffusive wave module with the MC and reservoir modules, allowing dynamic exchange of output among all modules, is currently under development. This prototype ensures that the output from the diffusive domain is properly carried downstream to non-diffusive domains, while also enabling the output from non-diffusive domains, such as water depth, to be carried upstream to the diffusive domain during each real-time computation step.
 
 
