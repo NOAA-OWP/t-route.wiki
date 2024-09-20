@@ -8,3 +8,4 @@ T-Route uses a variety of data formats and models to perform large-scale river r
 
 ## Model formats
 -   [Geopackages](https://github.com/NOAA-OWP/t-route/wiki/Geopackages)
+-   [Topobathy (nc)](https://github.com/NOAA-OWP/t-route/wiki/Topobathy_nc)
