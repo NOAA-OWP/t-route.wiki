@@ -19,3 +19,17 @@ If no topobathy file is provided, a default trapezoidal geometry will be used fo
 
 At the end, the **`topobathy_df`** (containing the natural cross-section data) and **`unrefactored_topobathy_df`** are returned along with other network and hydraulic data. These data are utilized in further network processing for hybrid simulations.
 
+## Topobathy Files - V4
+
+For both HYFeatures- and NHD networks, topobathy is set in **`initialize_routing_scheme`** in the class **`AbstractNetwork`**. The routing type map is defined as follows: **`routing_type = [run_hybrid, use_topobathy, run_refactored]`**, and topobathy is only imported if the second entry in **`routing_type`** is **`True`**. 
+
+A routing scheme map dictionary is defined as _routing_scheme_map, where only two dictionary keys result in importing topobathy files:
+
+- _MCwithDiffusiveNatlXSectionNonRefactored_: **`routing_type = [True, True, False]`**
+- _MCwithDiffusiveNatlXSectionRefactored_: **`routing_type = [True, True, True]`**
+
+The latter keys, in turn, refer to classes that are invoked as child classes of **`MCwithDiffusive`**, which is, in turn, a child class of **`AbstractRouting`**. 
+
+
+
+
