@@ -210,7 +210,7 @@ The third column indicates the total number of upstream reaches converging at th
 
 ## 3. Hybrid Routing within T-Route
 
-Currently, the hybrid routing methodology in T-Route allows for the dynamic exchange of output between the Muskingum-Cunge (MC) and reservoir modules during each real-time computation step. Following this, the diffusive wave module is executed separately on the diffusive channel domain, overwriting the previously computed results with the more accurate diffusive wave output. This methodology is applied to a diffusive domain that is only downstream of the domain of the MC and reservoir modules. Otherwise, no diffusive wave output is passed a non-diffusive domain downstream, as shown      
+Currently, the hybrid routing methodology in T-Route allows for the dynamic exchange of output between the Muskingum-Cunge (MC) and reservoir modules during each real-time computation step. Following this, the diffusive wave module is executed separately on the diffusive channel domain, overwriting the previously computed results with the more accurate diffusive wave output. This methodology is applied to a diffusive domain that is only downstream of the domain of the MC and reservoir modules. Otherwise, a non-diffusive domain downstream that is located downstream of a diffusive domain never receives the new outflow from the upstream diffusive domain.         
 
 
 
