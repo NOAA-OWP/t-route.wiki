@@ -14,7 +14,7 @@
 * [[Data and Model Formats|Data-Model]] 
     ### Model Formats
     * [[Geopackages (gpkg)|Geopackages]]
-    * [[Tobobathy (netcdf)|Tobobathy_nc]]
+    * [[Topobathy (netcdf)|Topobathy_nc]]
 
     ### Data Formats
     * [[Geopackages (gpkg)|Geopackages]]
