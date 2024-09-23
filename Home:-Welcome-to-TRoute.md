@@ -237,7 +237,7 @@ including: i/o overhead, parallel thread or process pool spin-up time,
 array access efficiency (i.e. cache misses), etc.
 
 ---
-# Learn more: T-route on GitHub
+# Learn more: T-Route on GitHub
 
 The new routing framework is publicly developed and we encourage
 interested community members to access...
