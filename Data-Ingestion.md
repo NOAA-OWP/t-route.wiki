@@ -7,4 +7,4 @@ T-Route requires various types of input data to simulate streamflow and routing.
 -   [Gage data - USGS and USACE](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
 -   [Gage data - RFC](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-RFC)
 -   [Forcing files](https://github.com/NOAA-OWP/t-route/wiki/Forcings-Ingestion)
--   Coastal data
+-   [Coastal data](https://github.com/NOAA-OWP/t-route/wiki/Coastal)
