@@ -28,7 +28,12 @@
 * [Overview](https://github.com/NOAA-OWP/t-route/wiki/Data-Ingestion)
 * Input Forcing
   * [USGS and USACE observed streamflow](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
-
+  * [RFC observed/forecasted streamflow](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-RFC)
+  * [Lateral flow](https://github.com/NOAA-OWP/t-route/wiki/Forcings-Ingestion)
+  * [Coastal water depth](https://github.com/NOAA-OWP/t-route/wiki/Coastal)
+* Domain Data
+  * [Hydrofabric](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
+  * [Channel Cross Section Topobathy](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
 
 <!--  * [Forcing Data](https://github.com/NOAA-OWP/t-route/wiki/Forcing-Data-and-Preprocessing)-->
 <!--  * [Forcing](https://github.com/NOAA-OWP/t-route/wiki/Forcings-Ingestion)-->
