@@ -27,7 +27,8 @@
 ### Model Inputs and Preprocessing
 * [Overview](https://github.com/NOAA-OWP/t-route/wiki/Data-Ingestion)
 * Input Forcing
-1. [USGS and USACE observed streamflow](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
+  * [USGS and USACE observed streamflow](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
+
 
 <!--  * [Forcing Data](https://github.com/NOAA-OWP/t-route/wiki/Forcing-Data-and-Preprocessing)-->
 <!--  * [Forcing](https://github.com/NOAA-OWP/t-route/wiki/Forcings-Ingestion)-->
