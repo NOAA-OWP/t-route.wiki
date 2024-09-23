@@ -35,7 +35,8 @@
 ### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output)
 * [Output Visualizer](https://github.com/NOAA-OWP/t-route/wiki/Output-Visualizer)
-* [Logging](https://github.com/NOAA-OWP/t-route/wiki/Logging-and-Debugging)
+* [Logging and debugging](https://github.com/NOAA-OWP/t-route/wiki/Logging-and-Debugging)
+  * [Performance Debugging](https://github.com/NOAA-OWP/t-route/wiki/Performance-Debugging)
 
 ### Model Physics
 * [Channel Routing](https://github.com/NOAA-OWP/t-route/wiki/Channel-Routing)
