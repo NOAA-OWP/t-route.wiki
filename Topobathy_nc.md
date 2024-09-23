@@ -3,7 +3,7 @@
 The topobathy files provide natural cross-section data for river segments, which is used in hybrid simulations to enhance the accuracy of diffusive wave routing. The data is read from netCDF files and stored in dataframes for both the original and refactored hydrofabric, depending on the configuration.
 
 ## Topobathy Files - V3 
-[**Warning**: `Development of this version of the topobathy data has been discontinued, and it is no longer recommended for use in new project`]
+[**Warning: Development of this version of the topobathy data has been discontinued, and it is no longer recommended for use in new project**]
 
 In version V3, the netCDF topobathy files are imported in **`nwm_network_preprocess`** during the processing of hybrid simulations, which involve both MC and diffusive wave routing. The processing follows:
 
