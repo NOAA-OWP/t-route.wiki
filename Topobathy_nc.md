@@ -29,19 +29,25 @@ A routing scheme map dictionary is defined as _routing_scheme_map, where only tw
 - _MCwithDiffusiveNatlXSectionNonRefactored_: **`routing_type = [True, True, False]`**
 - _MCwithDiffusiveNatlXSectionRefactored_: **`routing_type = [True, True, True]`**
 
+## **`MCwithDiffusiveNatlXSectionNonRefactored`**
+
+### Initial setup:
+
 The latter keys, in turn, refer to classes that are invoked as child classes of **`MCwithDiffusive`**, which is, in turn, a child class of **`AbstractRouting`**. The two child classes for which **`use_topobathy`** is set to **`True`** are structured as follows:
 
 - If **`_topobathy_df`** is empty, it loads the data from a file specified by hybrid_params under "topobathy_domain". 
 - If the file is a netCDF file, it reads the data using the **`read_netcdf`** helper function (using the **`xarray`** library) and sets the **`index`** to 'link'. 
 - If it's a .parquet file, it reads the data using the **`read_parquet`** helper function that is based on pandas, with specific segment IDs (**`seg_ids`**) and sets the index to 'hy_id'.
-- The segment IDs for which topobathy cannot be obtained are determined next, It checks for any missing topobathy data for specific links and tries to fill them in using the _fill_in_missing_topo_data function.
-After filling in missing data, it identifies "bad" links (those for which topo data can't be obtained).
-It then concatenates the loaded topobathy data with the newly filled data.
-For each segment, it selects the topobathy data with the minimum cs_id value to avoid duplicates and assigns this as the final _topobathy_df.
-Data Integrity and Handling:
+- The segment IDs for which topobathy cannot be obtained are determined next, and the resulting ids are filled in using the function _fill_in_missing_topo_data
 
-Ensures the data is correctly indexed, missing values are handled, and data is filtered to keep only the entries with the minimum cs_id for each segment.
-The class is designed to work with topobathy data from NetCDF or Parquet files, handling missing data and ensuring the integrity of the loaded data for a simulation model.
+### Fill in missing topopathy data
+
+The _fill_in_missing_topo_data function is designed to fill in missing topography and bathymetry (topobathy) data for one of a set of specific segments (referred to as original_key) by searching upstream along the mainstem. First, it creates a filtered dataframe (mainstem_df) that contains all segments along the same mainstem. Starting with original_key, the function iteratively searches for segments upstream (i.e., the ones whose downstream link is key) and adds them to a connections list rconn_list. This is done as long as there are upstream segments.
+
+The function then looks for the first upstream segment in rconn_list that exists in the topobathy_df (i.e., the one that has topobathy data). This segment is stored as new_key. If an upstream segment (new_key) is found, the function retrieves its topobathy data from topobathy_df.
+It selects the topobathy data at the most downstream cross-section (cs_id), which is identified by the maximum cs_id value.
+The selected topobathy data is modified: its cs_id is reset to 1 (indicating it now represents the missing data for the original_key), and the hy_id is set to original_key to associate the data with the missing segment, before the modified data with the filled-in version for the missing segment is returned.
+
 
 
 
