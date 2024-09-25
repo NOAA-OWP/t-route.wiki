@@ -29,7 +29,7 @@ A routing scheme map dictionary is defined as _routing_scheme_map, where only tw
 - _MCwithDiffusiveNatlXSectionNonRefactored_: **`routing_type = [True, True, False]`**
 - _MCwithDiffusiveNatlXSectionRefactored_: **`routing_type = [True, True, True]`**
 
-## **`MCwithDiffusiveNatlXSectionNonRefactored`**
+## MCwithDiffusiveNatlXSectionNonRefactored
 
 ### Initial setup:
 
@@ -42,18 +42,11 @@ The latter keys, in turn, refer to classes that are invoked as child classes of 
 
 ### Fill in missing topopathy data
 
-The _fill_in_missing_topo_data function is designed to fill in missing topography and bathymetry (topobathy) data for one of a set of specific segments (referred to as original_key) by searching upstream along the mainstem. First, it creates a filtered dataframe (mainstem_df) that contains all segments along the same mainstem. Starting with original_key, the function iteratively searches for segments upstream (i.e., the ones whose downstream link is key) and adds them to a connections list rconn_list. This is done as long as there are upstream segments.
+The **`_fill_in_missing_topo_data`** function is designed to fill in missing topography and bathymetry (topobathy) data for one of a set of specific segments (referred to as **`original_key`**) by searching upstream along the mainstem. First, it creates a filtered dataframe (**`mainstem_df`**) that contains all segments along the same mainstem. Starting with **`original_key`**, the function iteratively searches for segments upstream (i.e., the ones whose downstream link is key) and adds them to a connections list **`rconn_list`**. This is done as long as there are upstream segments.
 
-The function then looks for the first upstream segment in rconn_list that exists in the topobathy_df (i.e., the one that has topobathy data). This segment is stored as new_key. If an upstream segment (new_key) is found, the function retrieves its topobathy data from topobathy_df.
-It selects the topobathy data at the most downstream cross-section (cs_id), which is identified by the maximum cs_id value.
-The selected topobathy data is modified: its cs_id is reset to 1 (indicating it now represents the missing data for the original_key), and the hy_id is set to original_key to associate the data with the missing segment, before the modified data with the filled-in version for the missing segment is returned.
+The function then looks for the first upstream segment in **`rconn_list`** that exists in the **`topobathy_df`** (i.e., the one that has topobathy data). This segment is stored as **`new_key`**. If an upstream segment (**`new_key`**) is found, the function retrieves its topobathy data from **`topobathy_df`**. It selects the topobathy data at the most downstream cross-section (**`cs_id`**), which is identified by the maximum cs_id value.
+The selected topobathy data is modified: its **`cs_id`** is reset to 1 (indicating it now represents the missing data for the **`original_key`**), and the **`hy_id`** is set to **`original_key`** to associate the data with the missing segment, before the modified data with the filled-in version for the missing segment is returned.
 
+### Completion
 
-
-
-
-
-
-
-
-
+After filling in the missing data, it identifies "bad" links (those for which topo data can't be obtained), and concatenates the topobathy dataframe with the filled data. For each segment, it selects the topobathy data with the minimum **`cs_id`** value to avoid duplicates and assigns this as the final **`_topobathy_df`**.
