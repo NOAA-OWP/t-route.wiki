@@ -33,7 +33,7 @@
   * [Coastal water depth](https://github.com/NOAA-OWP/t-route/wiki/Coastal)
 * Domain Data
   * [Hydrofabric](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
-  * [Channel Cross Section Topobathy](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
+  * [Channel Cross Section Topobathy](https://github.com/NOAA-OWP/t-route/wiki/Topobathy_nc)
 
 <!--  * [Forcing Data](https://github.com/NOAA-OWP/t-route/wiki/Forcing-Data-and-Preprocessing)-->
 <!--  * [Forcing](https://github.com/NOAA-OWP/t-route/wiki/Forcings-Ingestion)-->
