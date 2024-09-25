@@ -50,3 +50,28 @@ The selected topobathy data is modified: its **`cs_id`** is reset to 1 (indicati
 ### Completion
 
 After filling in the missing data, it identifies "bad" links (those for which topo data can't be obtained), and concatenates the topobathy dataframe with the filled data. For each segment, it selects the topobathy data with the minimum **`cs_id`** value to avoid duplicates and assigns this as the final **`_topobathy_df`**.
+
+## MCwithDiffusiveNatlXSectionRefactored
+
+- Topobathy Data (**`topobathy_df`** property):
+
+This property checks if the private variable **`_topobathy_df`** is empty. If it is, it retrieves the file path for the refactored topobathy data from **`hybrid_params`** and reads the data from a netCDF file using the **`read_netcdf`** function and sets the index of the resulting dataframe to the 'link' column, where it is stored in **`_topobathy_df`** for future access.
+
+- Refactored Diffusive Domain (**`refactored_diffusive_domain`** property):
+
+The property checks if **`_refactored_diffusive_domain`** is empty. If it is, it retrieves the path for the refactored domain data and reads it using the **`read_diffusive_domain`** helper function. The resulting data is stored in **`_refactored_diffusive_domain`**, which represents the connections and characteristics of the diffusive network.
+
+- Refactored Reaches (**`refactored_reaches`** property):
+
+If **`_refactored_reaches`** is empty, a process to build the network is initiated. It first retrieves the refactored topobathy file and builds connections using **`build_refac_connections`**. For each time window (**`tw`**), it extracts stream segments and connections, constructing a dictionary that contains tributary segments and their connections. The **`organize_independent_networks`** function is then used to identify independent reaches within the tributaries, ultimately storing the organized reaches in **`_refactored_reaches`**. The property returns _refactored_reaches, which now holds the structured network data.
+
+- Unrefactored Topobathy Data (**`unrefactored_topobathy_df`** property):
+
+Unrefactored topobathy data are retrieved. If the corresponding **`_unrefactored_topobathy_df`** is empty, it retrieves the file path from hybrid_params, reads the data, sets the index to the 'link' column, and converts the index to integers to ensure access to both refactored and unrefactored topobathy datasets.
+
+- The build_refac_connections function:
+
+The function constructs a dictionary of connections for a refactored network dataset, enabling the management of stream segment connectivity. It accepts the dictionary **`diff_network_parameters`**, which contains settings and file paths required for constructing the network. It establishes a mapping between expected variable names in the input dataset and those recognized by the network processing modules. Default column names are specified if not provided in **diff_network_parameters**.
+
+The function reads the network parameter data into a dataframe, which includes the stream links and their downstream relationships. It then identifies terminal segments that do not have downstream connections by comparing unique values in the 'to' column with those in the 'link' column. The relevant columns are selected, renamed, indexed by segment ID, and sorted. Connections are then extracted from the processed datadrame, creating a dictionary where each stream segment key maps to its downstream connections. The constructed connections dictionary is returned. 
+
