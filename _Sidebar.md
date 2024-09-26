@@ -56,7 +56,7 @@
 * 
 ### Tutorials
 * CLI
-* BMI
+* [BMI Tutorial](https://github.com/NOAA-OWP/t-route/wiki/BMI_Tutorial)
 * Lower Colorado, TX example
 * Larger Domains (e.g. CONUS)
 
