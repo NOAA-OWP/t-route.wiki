@@ -22,30 +22,20 @@ Standard libraries:
 `import sys`  
 `import glob`  
 `import os`  
-`import numpy as np`
-
-`import pandas as pd`
-
-`import geopandas as gpd`
-
-`import pickle`
-
-`from datetime import datetime, timedelta`
-
-`import time`
-
-`import xarray as xr`
+`import numpy as np`  
+`import pandas as pd`  
+`import geopandas as gpd`  
+`import pickle`  
+`from datetime import datetime, timedelta`  
+`import time`  
+`import xarray as xr`  
 
 
 T-route repository libraries:
 
-`import bmi_troute`
-
-`import bmi_DAforcing`
-
-`from troute.HYFeaturesNetwork import HYFeaturesNetwork`
-
-`from troute.AbstractNetwork import *`
-
-`import bmi_df2array as df2a`
+`import bmi_troute`  
+`import bmi_DAforcing`  
+`from troute.HYFeaturesNetwork import HYFeaturesNetwork`  
+`from troute.AbstractNetwork import *`  
+`import bmi_df2array as df2a`  
 
