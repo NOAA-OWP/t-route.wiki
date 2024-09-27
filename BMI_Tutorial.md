@@ -68,6 +68,7 @@ Specifically, the coastal dataframe is imported from a DFLOW file, using the xar
 
 ### BMI data transfer setup
 
-
+BMI compatible arrays are prepared for transmission by setting corresponding values dictionaries in the troute class using set_value. For each dataframe to be imported, there are at least three numpy.ndarrays: (1) one flattened array containing the values of the data entries (usually 64 bit floats of physical quantities such as flow rates or water depths), (2) column names (typically time stamps), and (3) row indices (typically a coded designation of a flow path element). The preparation is shown, for the dataframe containing the coastal water depth, in the following image:
+![BMI_PrepTX](https://github.com/user-attachments/assets/bf19d73d-966e-41c8-abcb-a8d98fae856b)
 
 
