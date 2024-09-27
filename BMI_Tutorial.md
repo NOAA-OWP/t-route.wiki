@@ -44,7 +44,6 @@ T-route repository libraries:
 
 In order to simulate a BMI "transmitter", a troute model is initiated, and initialized with the **`Standard_Coastal_AnA.yaml`** configuration file:
 
-Initialize troute model with configuration file
 `print('Initialize t-route Module...')  `
 `troute = bmi_troute.bmi_troute()  `
 `troute.initialize(bmi_cfg_file = base_path + config_dict[config]['yaml'])  `
