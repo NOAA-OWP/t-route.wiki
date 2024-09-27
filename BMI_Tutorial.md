@@ -52,7 +52,6 @@ In order to simulate a BMI "transmitter", a troute model is initiated, and initi
 
 In addition to the BMI "transmitter", a BMI "receiver" is defined as a BMI data assimilation module:
 
-Initialize DA model with configuration file:
 `print('Initialize DA Module...')`  
 `DAforcing = bmi_DAforcing.bmi_DAforcing()`  
 `DAforcing.initialize(bmi_cfg_file = base_path + config_dict[config]['yaml'])`  
