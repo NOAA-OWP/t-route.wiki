@@ -42,7 +42,7 @@ T-route repository libraries:
 
 ### Model setup
 
-In order to simulate a BMI "transmitter", a troute model is initiated, and initialized with the **`Standard_Coastal_AnA.yaml`** configuration file:
+In order to set up troute as a BMI "receiver", a troute model is initiated, and initialized with the **`Standard_Coastal_AnA.yaml`** configuration file:
 
 `print('Initialize t-route Module...')`  
 `troute = bmi_troute.bmi_troute()`  
@@ -50,7 +50,7 @@ In order to simulate a BMI "transmitter", a troute model is initiated, and initi
 
 **`troute`** is an instance of the bmi_troute class that, when initialized, reads a yaml configuration file and creates and initializes a values dictionary (as a member of the class) that holds all the necessary data needed by a troute run. In addition, the bmi_troute class has member functions, the most important of which are **`set_value`** and **`get_value`**. 
 
-In addition to the BMI "transmitter", a BMI "receiver" is defined as a BMI data assimilation module:
+In addition to the BMI "receiver", a BMI "transmitter" is defined as a BMI data assimilation module:
 
 `print('Initialize DA Module...')`  
 `DAforcing = bmi_DAforcing.bmi_DAforcing()`  
@@ -58,7 +58,7 @@ In addition to the BMI "transmitter", a BMI "receiver" is defined as a BMI data 
 
 **`DAforcing`**, in turn, is an instance of the **`bmi_DAforcing`** class, which ingests BMI compliant data (in principle, **`numpy.ndarrays`**), and converts them into dataframes that t-route can work with. When initialized, the **`bmi_DAforcing`** class combines groups of **`numpy.ndarrays`** corresponding to a dataframe (e.g., **`usgs_df`** or **`rfc_timeseries_df`**) and builds that dataframe. Complementary to **`bmi_troute`**, there are other member functions, the most important of which is **`set_value`**. 
 
-Specifically, the coastal dataframe is imported from a DFLOW file, using the xarray library. Please note that while the read_DFlow_output helper function from t-route is used, troute here does not actually read in the coastal dataframe directly - this is only done to simulate BMI functionality, since no coastal BMI data "transmitter" is available:
+Specifically, the coastal dataframe is, at this point, still treated differently, as coastal data has not been integrated into DAforcing yet - therefore, the setup is more direct, by importing it from a DFLOW file, using the xarray library. Please note that while the read_DFlow_output helper function from t-route is used, troute here does not actually read in the coastal dataframe directly - this is only done to simulate BMI functionality, since no coastal BMI data "transmitter" is available:
 
 `coastalFile = 'boundary_forcing/FlowFM_0000_his.nc'`  
 `ds = xr.open_dataset(coastalFile)`  
@@ -90,7 +90,9 @@ The resulting relative time stamp array is generated using the _time_from_df fun
 
 `( timeArray_coastal, nTimes_coastal) = df2a._time_from_df(coastalDataFrame, coastal_timeRef)`  .
 
-Once all constituent BMI compatible arrays are defined, they are saved as entries in the values dictionary of troute:
+### BMI data import into the t-route code:
+
+Once all constituent BMI compatible arrays are defined in memory space, they are saved as entries in the values dictionary of troute, which will make them available once troute is run in BMI mode:
 
 - Time stamp array (seconds): `troute.set_value('timeArray_coastal', timeArray_coastal)`  
 - Time (horizontal) dimension of dataframe: `troute.set_value('nTimes_coastal', nTimes_coastal)`  
