@@ -130,13 +130,13 @@ Unflatten array:
 Retrieve column time stamps:  
 `timeAxisName = 'time'`  
 `freqString = 'None'`  
-`df_withTimes_coastal = a2df._time_retrieve_from_arrays(df_depthArray_coastal, self._coastal_timeRef, self._timeArray_coastal, timeAxisName, freqString)`  
+`df_withTimes_coastal = a2df._time_retrieve_from_arrays(df_depthArray_coastal, self._coastal_timeRef, self._timeArray_coastal, timeAxisName, freqString)`    
 
-Add station IDs as index:
+Add station IDs as index:  
 `stationAxisName = 'station_name'`  
 `index = pd.Index(self._stationArray_coastal, name=stationAxisName, dtype=np.int64)`  
 `df_withTimes_coastal.index = (index)`  
-`self._network._coastal_boundary_depth_df = df_withTimes_coastal`  ,
+`self._network._coastal_boundary_depth_df = df_withTimes_coastal`,  
 whereas the last line assigns the resulting raw coastal dataframe.  
 
 
