@@ -4,21 +4,6 @@
 
 # Code Documentation
 
-<!--* [[Data Ingestion|Data-Ingestion]]-->
-<!--    ### Data Domains-->
-<!--    * [[Gages - USGS and USACE|Gage-Data-USGS-USACE]]-->
-<!--    * [[Gages - RFC|Gage-Data-RFC]]-->
-<!--    * [[Forcings - qlat|Forcings-Ingestion]]-->
-<!--    * [[Coastal - SCHISM and DFLOW|Coastal]]-->
-
-<!--* [[Data and Model Formats|Data-Model]] -->
-<!--    ### Model Formats-->
-<!--    * [[Geopackages (gpkg)|Geopackages]]-->
-<!--    * [[Topobathy (netcdf)|Topobathy_nc]]-->
-
-<!--    ### Data Formats-->
-<!--    * [[Geopackages (gpkg)|Geopackages]]-->
-
 ### Getting Started
 
 ### Configurations
@@ -34,12 +19,6 @@
 * Domain Data
   * [Hydrofabric](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
   * [Channel Cross Section Topobathy](https://github.com/NOAA-OWP/t-route/wiki/Topobathy_nc)
-
-<!--  * [Forcing Data](https://github.com/NOAA-OWP/t-route/wiki/Forcing-Data-and-Preprocessing)-->
-<!--  * [Forcing](https://github.com/NOAA-OWP/t-route/wiki/Forcings-Ingestion)-->
-<!--* Data Assimilation-->
-<!--  * [USGS/USACE Gages](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE) -->
-<!--  * [RFC Gages](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-RFC) -->
 
 ### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output)
