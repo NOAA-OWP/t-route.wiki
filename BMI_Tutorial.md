@@ -90,6 +90,17 @@ The resulting relative time stamp array is generated using the _time_from_df fun
 
 `( timeArray_coastal, nTimes_coastal) = df2a._time_from_df(coastalDataFrame, coastal_timeRef)`  .
 
+Once all constituent BMI compatible arrays are defined, they are saved as entries in the values dictionary of troute:
+
+- Time stamp array (seconds): `troute.set_value('timeArray_coastal', timeArray_coastal)`  
+- Time (horizontal) dimension of dataframe: `troute.set_value('nTimes_coastal', nTimes_coastal)`  
+- Stations array (integer): `troute.set_value('stationArray_coastal', stationArray_coastal)`  
+- Station array dimension of dataframe: `troute.set_value('nStations_coastal', nStations_coastal)`  
+- Time reference: `troute.set_value('coastal_timeRef', coastal_timeRef)`  
+- Actual flattened array: `troute.set_value('depthArray_coastal', depthArray_coastal)`  
+
+
+
 
 
 
