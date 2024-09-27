@@ -101,6 +101,45 @@ Once all constituent BMI compatible arrays are defined in memory space, they are
 - Time reference: `troute.set_value('coastal_timeRef', coastal_timeRef)`  
 - Actual flattened array: `troute.set_value('depthArray_coastal', depthArray_coastal)`  
 
+The actual process of the reassembly of the dataframes is performed when the simulation is run using update_until(n) in the main loop through jourly timesteps:
+
+`troute.update_until(n)`  .
+
+In the case of the coastal dataframe, it is reassembled into a 2D pandas dataframe in the **`run`** function in the **`troute_model`** class. At first, the flattened depth array is read from the values dictionary:
+
+'depthArray_coastal = values['depthArray_coastal']'  . 
+
+If that has nonzero entries, all the BMI compatible data structures that will be used in the reassembly of the coastal dataframe are read in and saved as internal class members:
+
+`self._depthArray_coastal = depthArray_coastal`  
+`self._timeArray_coastal = values['timeArray_coastal']`  
+`self._nTimes_coastal = values['nTimes_coastal']`  
+`self._stationArray_coastal = values['stationArray_coastal']`  
+`self._nStations_coastal = values['nStations_coastal']`  
+`self._coastal_timeRef = values['coastal_timeRef']`  
+
+Then a series of functions from the **`bmi_array2df`** library is used to reassemble the dataframe, as it is also illustrated in the following figure:
+
+![BMI_PrepTX](https://github.com/user-attachments/assets/f3f17ecb-2b29-4724-8270-023bb77fb7ec)
+
+At first, the _unflatten_array retrieves the actual 2D structure; this is followed by retrieving the time columns the corresponding BMI array and attaching them to resulting dataframe using _time_retrieve_from_arrays, followed by setting the station names as indices:
+
+Unflatten array:  
+`df_depthArray_coastal = a2df._unflatten_array(self._depthArray_coastal, self._nTimes_coastal, self._nStations_coastal)`  
+
+Retrieve column time stamps:  
+`timeAxisName = 'time'`  
+`freqString = 'None'`  
+`df_withTimes_coastal = a2df._time_retrieve_from_arrays(df_depthArray_coastal, self._coastal_timeRef, self._timeArray_coastal, timeAxisName, freqString)`  
+
+Add station IDs as index:
+`stationAxisName = 'station_name'`  
+`index = pd.Index(self._stationArray_coastal, name=stationAxisName, dtype=np.int64)`  
+`df_withTimes_coastal.index = (index)`  
+`self._network._coastal_boundary_depth_df = df_withTimes_coastal`  ,
+whereas the last line assigns the resulting raw coastal dataframe.  
+
+
 
 
 
