@@ -88,6 +88,7 @@ whereas the latter is the vertical dimension of the dataframe, which will also b
 `coastal_timeRef =  timeRef.replace(microsecond=0)`  .
 
 The resulting relative time stamp array is generated using the _time_from_df function from the library **`bmi_df2array`**, which also generates the corresponding array dimension:
+
 `( timeArray_coastal, nTimes_coastal) = df2a._time_from_df(coastalDataFrame, coastal_timeRef)`  .
 
 
