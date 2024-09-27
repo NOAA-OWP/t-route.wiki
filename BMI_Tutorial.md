@@ -139,10 +139,6 @@ Add station IDs as index:
 `self._network._coastal_boundary_depth_df = df_withTimes_coastal`,  
 whereas the last line assigns the resulting raw coastal dataframe.  
 
+The following image results from a test where the above-described BMI formalism was compared with the standard command-line runs of troute for the case of Hurricane Ike at Cedar Bayou near Houston, TX, indicating a perfect match between the BMI- vs command line approach. 
 
-
-
-
-
-
-
+![CedarBayouSummary](https://github.com/user-attachments/assets/030ecfef-1575-43fc-a7a8-87eb68825b40)
