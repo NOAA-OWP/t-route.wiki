@@ -33,11 +33,6 @@ The netCDF data files contain data related to multiple USGS stations, stored for
 - sliceCenterTimeUTC: The center time of the data slice in UTC
 sliceTimeResolutionMinutes: The temporal resolution of the data slice, given as typically 15 minutes.
 
-Summary:
-Station Data: The file contains data for 57 USGS stations. Each station is represented by a unique 15-character station ID.
-Time: Time is recorded as "YYYY-MM-DD_HH:mm
-UTC" for each station.
-
 
 
 ## USACE Gage Data
