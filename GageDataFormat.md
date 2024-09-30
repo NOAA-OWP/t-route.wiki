@@ -63,29 +63,22 @@ The NetCDF file describes a time slice of data related to discharge measurements
    - units: "seconds since 1970-01-01 00:00:00 local TZ"
    - calendar: "proleptic_gregorian"
 
-Global Attributes:
+### Global Attributes:
 - fileUpdateTimeUTC: The time the NetCDF file was last updated in UTC
 - sliceCenterTimeUTC: The center time of the data slice in UTC
 - sliceTimeResolutionMinutes: The time resolution of the data slice, which is tyically 15 minutes.
-
-Summary:
-Station Data: Currently, no data entries exist (stationIdInd = 0), but the structure allows for multiple USGS stations, each identified by a 15-character station ID.
-Time: The time of each observation is recorded in "YYYY-MM-DD_HH:mm
-UTC" format.
-
-
 
 ## RFC Gage Data
 
 The netCDF data files contain hydrological time series data, focusing on observed and forecasted discharges at a single station over a time span. Below is a detailed breakdown of its structure based on the header:
 
-*** Dimensions:
+### Dimensions:
 - stationIdStrLen: The length of the station identifier string, fixed at 5 characters.
 - timeStrLen: The length of the time string for timestamps, fixed at 19 characters.
 - forecastInd: An unlimited dimension representing the number of forecast and observation points.
 - nseries: As presently implemented, a dimension of size 1, indicating that the file contains data for a single station.
 
-*** Variables:
+### Variables:
 - stationId [dim: stationIdStrLen] (char): A character array with 5 characters representing the station ID.
    - long_name: "RFC station identifier of length 5"
    - units: "-"
@@ -117,7 +110,7 @@ The netCDF data files contain hydrological time series data, focusing on observe
 - queryTime [dim: nseries] (int64): A scalar representing the time of the data query in Unix time (seconds since 1970-01-01 00:00:00 in the local timezone).
    - units: "seconds since 1970-01-01 00:00:00 local TZ"
 
-*** Global Attributes:
+### Global Attributes:
 - fileUpdateTimeUTC: Time when the NetCDF file was last updated in UTC.
 - sliceStartTimeUTC: Start time of the time slice for the data in UTC.
 - sliceTimeResolutionMinutes: Time resolution of the data in minutes (60 minutes).
@@ -127,16 +120,16 @@ The netCDF data files contain hydrological time series data, focusing on observe
 
 
 
-** Canadian Gage Data:
+## Canadian Gage Data:
 
 The files contain netCDF data containing time slices from WSC (Water Survey of Canada) stations, capturing discharge measurements at 15-minute intervals. 
 
-*** Dimensions:
+### Dimensions:
 - stationIdStrLen: Fixed length of 15 characters for the station identifiers.
 - stationIdInd: An unlimited dimension containing the number of stations.
 - timeStrLen: Fixed length of 19 characters for time strings formatted as "YYYY-MM-DD_HH:mm UTC".
 
-*** Variables:
+### Variables:
 - stationId [dim: stationIdInd, stationIdStrLen] (char): A 2D character array with dimensions (stationIdInd, stationIdStrLen). This stores the 15-character WSC station identifiers, padded to a length of 15.
    - long_name: "WSC station id padded to length 15"
    - units: "-"
