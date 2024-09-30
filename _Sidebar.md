@@ -17,8 +17,11 @@
   * [Lateral flow](https://github.com/NOAA-OWP/t-route/wiki/Forcings-Ingestion)
   * [Coastal water depth](https://github.com/NOAA-OWP/t-route/wiki/Coastal)
 * Domain Data
-  * [Hydrofabric](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
+  * [Hydrofabric/Geopackages](https://github.com/NOAA-OWP/t-route/wiki/Geopackages)
   * [Channel Cross Section Topobathy](https://github.com/NOAA-OWP/t-route/wiki/Topobathy_nc)
+* Data Formats
+  * [Gage data/netCDF](https://github.com/NOAA-OWP/t-route/wiki/GageDataFormat)
+  * [Geopackages](https://github.com/NOAA-OWP/t-route/wiki/GeopackageFormat)
 
 ### Model Outputs
 * [Output Results](https://github.com/NOAA-OWP/t-route/wiki/Output)
