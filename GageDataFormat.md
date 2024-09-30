@@ -37,7 +37,7 @@ sliceTimeResolutionMinutes: The temporal resolution of the data slice, given as 
 
 ## USACE Gage Data
 
-The NetCDF header describes a time slice of data related to discharge measurements for various USACE stations. The Discharge values (in cubic meters per second) are recorded for each station, whereas missing values are represented by NaN. Discharge Quality is scored for each discharge measurement range from 0 to 100, scaled by 0.01. Query Time in Unix timestamps are used to record when the data was queried. The data file is set up to hold 15-minute discharge time slices. Here’s an explanation and the format based on the given header:
+The NetCDF file describes a time slice of data related to discharge measurements for various USACE stations. The Discharge values (in cubic meters per second) are recorded for each station, whereas missing values are represented by NaN. Discharge Quality is scored for each discharge measurement range from 0 to 100, scaled by 0.01. Query Time in Unix timestamps are used to record when the data was queried. The data file is set up to hold 15-minute discharge time slices. Here’s an explanation and the format based on the given header:
 
 ### Dimensions:
 - stationIdInd: An unlimited dimension, currently with 0 entries. This indicates that no data is present yet for any stations.
@@ -124,4 +124,43 @@ The netCDF data files contain hydrological time series data, focusing on observe
 - missingValue: Value used to represent missing data (-999.99).
 - newest_forecast: Indicates whether the data is the newest forecast available.
 - NWM_version_number: Version of the National Water Model (NWM) used to generate the data (version 2.1).
+
+
+
+** Canadian Gage Data:
+
+The files contain netCDF data containing time slices from WSC (Water Survey of Canada) stations, capturing discharge measurements at 15-minute intervals. 
+
+*** Dimensions:
+- stationIdStrLen: Fixed length of 15 characters for the station identifiers.
+- stationIdInd: An unlimited dimension containing the number of stations.
+- timeStrLen: Fixed length of 19 characters for time strings formatted as "YYYY-MM-DD_HH:mm UTC".
+
+*** Variables:
+- stationId [dim: stationIdInd, stationIdStrLen] (char): A 2D character array with dimensions (stationIdInd, stationIdStrLen). This stores the 15-character WSC station identifiers, padded to a length of 15.
+   - long_name: "WSC station id padded to length 15"
+   - units: "-"
+- time [dim: stationIdInd, timeStrLen] (char): A 2D character array with dimensions (stationIdInd, timeStrLen). It records the timestamp of each discharge measurement in the format "YYYY-MM-DD_HH:mm UTC".
+   - long_name: "YYYY-MM-DD_HH:mm UTC"
+   - units: "UTC"
+- discharge [dim: stationIdInd] (float): A 1D array with dimension stationIdInd. This variable contains the discharge measurements (in cubic meters per second) for each station.
+   - long_name: "Discharge in cubic meters per second"
+   - units: "m^3/s"
+- discharge_quality [dim: stationIdInd] (short): A 1D array with dimension stationIdInd. It represents the quality of the discharge data, rated on a scale of 0 to 100, and scaled by 0.01.
+   - long_name: "Discharge quality 0 to 100 to be scaled by 100"
+   - units: "-"
+   - multfactor: "0.01"
+- queryTime [dim: stationIdInd] (int): A 1D array with dimension stationIdInd. It records the query time in Unix timestamp format (seconds since January 1, 1970), using the local time zone.
+   - units: "seconds since 1970-01-01 00:00:00 local TZ"
+
+### Global Attributes:
+- fileUpdateTimeUTC: The time the NetCDF file was last updated in UTC
+- sliceCenterTimeUTC: The center time of the data slice in UTC
+- sliceTimeResolutionMinutes: The time resolution of the data slice, which is 15 minutes.
+
+
+
+
+
+
 
