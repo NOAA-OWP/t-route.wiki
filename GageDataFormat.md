@@ -2,6 +2,82 @@
 
 ## USGS Gage Data
 
+The netCDF data files contain data related to multiple USGS stations, stored for discharge measurements at these stations, with additional metadata for each station and a time slice. Discharge measurements are stored as floats, with missing values denoted by NaN. For the discharge Quality, a quality score for the discharge measurements is provided, scaled by a factor of 0.01. Each station's data includes the "Query Time" in Unix timestamp format, using the proleptic Gregorian calendar. Here's a breakdown of the structure and format:
+
+### Dimensions:
+- stationIdInd: An unlimited dimension, representing the number of USGS stations included in the data.
+- stationIdStrLen: A fixed length of 15 characters for the station identifiers.
+- timeStrLen: A fixed length of 19 characters for the time strings formatted as "YYYY-MM-DD_HH:mm UTC".
+
+### Variables:
+- stationId [dim: stationIdInd, stationIdStrLen] (char): A 2D character array with dimensions (stationIdInd, stationIdStrLen). This stores the station identifier for each USGS station.
+   - long_name: "USGS station identifier of length 15"
+   - units: "-"
+- time [dim: stationIdInd, timeStrLen] (char): A 2D character array with dimensions (stationIdInd, timeStrLen). It stores the time associated with the data for each station, formatted as "YYYY-MM-DD_HH:mm UTC".
+   - long_name: "YYYY-MM-DD_HH:mm UTC"
+   - units: "UTC"
+- discharge [dim: stationIdInd] (float): A 1D array with dimension stationIdInd. It represents the discharge at each station in cubic meters per second.
+   - long_name: "Discharge in cubic meters per second"
+   - units: "m^3/s"
+   - _FillValue: NaNf, indicating that missing or undefined values will be filled with "NaN".
+- discharge_quality [dim: stationIdInd] (short): A 1D array with dimension stationIdInd. This variable represents the quality of the discharge data on a scale of 0 to 100, scaled by a factor of 0.01.
+   - long_name: "Discharge quality 0 to 100 to be scaled by 100"
+   - units: "-"
+   - multfactor: "0.01"
+- queryTime [dim: stationIdInd] (int): A 1D array with dimension stationIdInd. It represents the query time in Unix timestamp format (seconds since January 1, 1970).
+   - units: "seconds since 1970-01-01 00:00:00 local TZ"
+   - calendar: "proleptic_gregorian"
+
+### Global Attributes:
+- fileUpdateTimeUTC: The time the NetCDF file was last updated in UTC
+- sliceCenterTimeUTC: The center time of the data slice in UTC
+sliceTimeResolutionMinutes: The temporal resolution of the data slice, given as typically 15 minutes.
+
+Summary:
+Station Data: The file contains data for 57 USGS stations. Each station is represented by a unique 15-character station ID.
+Time: Time is recorded as "YYYY-MM-DD_HH:mm
+UTC" for each station.
+
+
+
+## USACE Gage Data
+
+The NetCDF header describes a time slice of data related to discharge measurements for various USACE stations. The Discharge values (in cubic meters per second) are recorded for each station, whereas missing values are represented by NaN. Discharge Quality is scored for each discharge measurement range from 0 to 100, scaled by 0.01. Query Time in Unix timestamps are used to record when the data was queried. The data file is set up to hold 15-minute discharge time slices. Here’s an explanation and the format based on the given header:
+
+### Dimensions:
+- stationIdInd: An unlimited dimension, currently with 0 entries. This indicates that no data is present yet for any stations.
+- stationIdStrLen: A fixed length of 15 characters for the station identifiers.
+- timeStrLen: A fixed length of 19 characters for time strings in the format "YYYY-MM-DD_HH:mm UTC".
+
+### Variables:
+- stationId (char): A 2D character array with dimensions (stationIdInd, stationIdStrLen). This holds the 15-character identifier for each station.
+   - long_name: "USGS station identifier of length 15"
+   - units: "-"
+- time [dim: stationIdInd, timeStrLen] (char): A 2D character array with dimensions (stationIdInd, timeStrLen). This records the timestamp for each station in the format "YYYY-MM DD_HH:mm UTC".
+   - long_name: "YYYY-MM-DD_HH:mm UTC"
+   - units: "UTC"
+- discharge [dim: stationIdInd] (float): A 1D array with dimension stationIdInd. This variable contains the discharge measurements (in cubic meters per second) for each station.
+   - long_name: "Discharge in cubic meters per second"
+   - units: "m^3/s"
+   - _FillValue: NaNf, meaning missing or undefined values will be filled with "NaN".
+- discharge_quality [dim: stationIdInd] (short): A 1D array with dimension stationIdInd. It represents the quality of discharge data, rated on a scale of 0 to 100, and scaled by 0.01.
+   - long_name: "Discharge quality 0 to 100 to be scaled by 100"
+   - units: "-"
+   - multfactor: "0.01"
+- queryTime [dim: stationIdInd] (int): A 1D array with dimension stationIdInd. This records the query time in Unix timestamp format (seconds since January 1, 1970), using the proleptic Gregorian calendar.
+   - units: "seconds since 1970-01-01 00:00:00 local TZ"
+   - calendar: "proleptic_gregorian"
+
+Global Attributes:
+- fileUpdateTimeUTC: The time the NetCDF file was last updated in UTC
+- sliceCenterTimeUTC: The center time of the data slice in UTC
+- sliceTimeResolutionMinutes: The time resolution of the data slice, which is tyically 15 minutes.
+
+Summary:
+Station Data: Currently, no data entries exist (stationIdInd = 0), but the structure allows for multiple USGS stations, each identified by a 15-character station ID.
+Time: The time of each observation is recorded in "YYYY-MM-DD_HH:mm
+UTC" format.
+
 
 
 ## RFC Gage Data
