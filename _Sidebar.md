@@ -7,7 +7,7 @@
 ### Getting Started
 
 ### Configurations
-* Configuration File
+* [Configuration File](https://github.com/NOAA-OWP/t-route/wiki/Configuration-File)
 * [National Water Model Operations](https://github.com/NOAA-OWP/t-route/wiki/National-Water-Model-Operations)
 ### Model Inputs and Preprocessing
 * [Overview](https://github.com/NOAA-OWP/t-route/wiki/Data-Ingestion)
