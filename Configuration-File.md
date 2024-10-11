@@ -1,8 +1,8 @@
 <details><summary>Table of Contents</summary>  
 
-* Background  
-* Schema  
-* Example Configurations
+* [Background](https://github.com/NOAA-OWP/t-route/wiki/Configuration-File#background)  
+* [Schema](https://github.com/NOAA-OWP/t-route/wiki/Configuration-File#schema)  
+* [Example Configurations](https://github.com/NOAA-OWP/t-route/wiki/Configuration-File#example-configurations)  
 
 </details>
 
