@@ -11,6 +11,7 @@
 * [National Water Model Operations](https://github.com/NOAA-OWP/t-route/wiki/National-Water-Model-Operations)
 ### Model Inputs and Preprocessing
 * [Overview](https://github.com/NOAA-OWP/t-route/wiki/Data-Ingestion)
+* [Hydrofabric Integration](https://github.com/NOAA-OWP/t-route/wiki/Hydrofabric-Integration)
 * Input Forcing
   * [USGS and USACE observed streamflow](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-USGS-USACE)
   * [RFC observed/forecasted streamflow](https://github.com/NOAA-OWP/t-route/wiki/Gage-Data-RFC)
