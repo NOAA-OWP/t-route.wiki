@@ -1,9 +1,10 @@
 ## Overview
-Routing requires a hydrofabric containing vector-based river network data that informs network connectivity from upstream to downstream. In addition to connectivity information, t-route ingests information/parameters from the hydrofabric that are used for various features, broadly categorized into the following components: Muskingum-Cunge routing, reservoir routing, data assimilation (streamflow and reservoirs), diffusive routing, and coastal coupling. Each of these components retrieves necessary info from different layers (NextGen) for files (NHD) as shown in Figure 1.
+Routing requires a hydrofabric containing vector-based river network data that informs network connectivity from upstream to downstream. In addition to connectivity information, t-route ingests information/parameters from the hydrofabric that are used for various features, broadly categorized into the following components: Muskingum-Cunge routing, reservoir routing, data assimilation (streamflow and reservoirs), diffusive routing, and coastal coupling. Each of these components retrieves necessary info from different layers (NextGen) or files (NHD) as shown in Figure 1.
 
 ![t-route hydrofabric integration](https://github.com/user-attachments/assets/c26c05d1-e5f8-4e93-b0c2-8f9fd56829fe)
 
 Figure 1. T-route features that require information from the hydrofabric.
+
 
 The information needed for each component are summarized as follows:
 * Muskingum-Cunge (MC) Routing
